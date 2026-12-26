@@ -39,7 +39,7 @@ const WhyRenewTechSection = () => {
             Platform Advantages
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">
-            {t('landing.whyChooseTitle', 'Why RenewTech Workforce?')}
+            {t('landing.whyChooseTitle', 'Why UrjaOrbit?')}
           </h2>
           <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
             {t('landing.whyChooseSubtitle', 'Built to solve critical workforce challenges across utility-scale solar and wind projects.')}

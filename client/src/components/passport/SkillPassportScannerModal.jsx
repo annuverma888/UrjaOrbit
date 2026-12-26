@@ -67,7 +67,7 @@ const SkillPassportScannerModal = ({ isOpen, onClose }) => {
 
       if (!technicianId) {
         // Invalid QR code detected
-        setInvalidWarning('Invalid RenewTech QR Code. Please scan a valid RenewTech Skill Passport QR code.');
+        setInvalidWarning('Invalid UrjaOrbit QR Code. Please scan a valid UrjaOrbit Skill Passport QR code.');
         setTimeout(() => setInvalidWarning(''), 4500);
         return;
       }
@@ -352,7 +352,7 @@ const SkillPassportScannerModal = ({ isOpen, onClose }) => {
         <div className="px-4 sm:px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800">
             <ShieldCheck size={14} className="text-emerald-600" />
-            <span>RenewTech Verified Scanner</span>
+            <span>UrjaOrbit Verified Scanner</span>
           </div>
 
           <button

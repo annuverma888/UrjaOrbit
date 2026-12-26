@@ -36,7 +36,7 @@ function request(options, data = null) {
 
 async function runMasterEndToEndTest() {
   console.log('================================================================');
-  console.log('       RENEWTECH WORKFORCE - MASTER END-TO-END TEST SUITE       ');
+  console.log('       UrjaOrbit - MASTER END-TO-END TEST SUITE       ');
   console.log('================================================================\n');
 
   let passed = 0;

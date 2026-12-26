@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   User,
@@ -12,15 +11,10 @@ import {
   Target,
   UserCheck,
   LayoutDashboard,
-  ArrowRight,
-  Building2,
-  Compass,
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
 
 const WorkflowSection = () => {
   const { t } = useTranslation();
-  const { isAuthenticated, isCompany } = useAuth();
   const [activeWorkflow, setActiveWorkflow] = useState('epc'); // 'epc' | 'technician'
 
   const technicianSteps = [
@@ -94,33 +88,33 @@ const WorkflowSection = () => {
   return (
     <section
       id="how-it-works"
-      className="py-10 sm:py-16 lg:py-20 bg-slate-50 text-slate-900 border-b border-slate-200 scroll-mt-[70px]"
+      className="py-14 sm:py-20 lg:py-16 xl:py-20 forest-navy-surface text-white border-b border-emerald-900/50 scroll-mt-[70px] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll relative z-10">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 lg:mb-10">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-3 py-1 rounded-full border border-emerald-200">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 lg:mb-12">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-lime-300 bg-emerald-950/70 px-3 py-1 rounded-full border border-lime-400/30">
             {t('navigation.howItWorks', 'How It Works')}
           </span>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-2.5 tracking-tight">
-            {t('landing.howItWorksTitle', 'How RenewTech Workforce Works')}
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mt-3 tracking-tight">
+            {t('landing.howItWorksTitle', 'How UrjaOrbit Works')}
           </h2>
-          <p className="text-xs sm:text-sm lg:text-base text-slate-600 mt-2 sm:mt-3 leading-relaxed">
+          <p className="text-xs sm:text-sm lg:text-base text-emerald-100/80 mt-2.5 leading-relaxed">
             {t('landing.howItWorksSubtitle', 'Connect skilled technicians with renewable energy projects through verified skills and smarter hiring.')}
           </p>
 
           {/* Workflow Toggle Buttons */}
-          <div className="mt-4 sm:mt-6 inline-flex p-1 bg-white rounded-2xl border border-slate-200 shadow-2xs">
+          <div className="mt-5 sm:mt-6 inline-flex p-1.5 bg-white/[0.07] rounded-2xl border border-white/15 backdrop-blur-sm">
             <button
               type="button"
               onClick={() => setActiveWorkflow('epc')}
               className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 activeWorkflow === 'epc'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'btn-lime-accent'
+                  : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
               }`}
             >
-              <Users size={16} className={activeWorkflow === 'epc' ? 'text-emerald-400' : 'text-slate-500'} />
+              <Users size={16} className={activeWorkflow === 'epc' ? 'text-orbit-navy' : 'text-emerald-300'} />
               <span>{t('landing.epcWorkflowTab', 'EPC Workflow')}</span>
             </button>
 
@@ -129,26 +123,26 @@ const WorkflowSection = () => {
               onClick={() => setActiveWorkflow('technician')}
               className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 ${
                 activeWorkflow === 'technician'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  ? 'btn-lime-accent'
+                  : 'text-emerald-100/80 hover:text-white hover:bg-white/10'
               }`}
             >
-              <User size={16} className={activeWorkflow === 'technician' ? 'text-white' : 'text-slate-500'} />
+              <User size={16} className={activeWorkflow === 'technician' ? 'text-orbit-navy' : 'text-emerald-300'} />
               <span>{t('landing.techWorkflowTab', 'Technician Workflow')}</span>
             </button>
           </div>
         </div>
 
         {/* Workflow Steps Container */}
-        <div className="space-y-2.5 sm:space-y-3.5">
+        <div className="space-y-3 sm:space-y-4">
           {/* Journey Header */}
           <div className="flex items-center justify-between gap-2 px-1">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-700 truncate">
+            <span className="text-xs font-bold uppercase tracking-wider text-lime-300 truncate">
               {activeWorkflow === 'epc'
                 ? t('landing.epcWorkflowTab', 'EPC Workflow')
                 : t('landing.techWorkflowTab', 'Technician Workflow')}
             </span>
-            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+            <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-emerald-100/70">
               <span>
                 {activeWorkflow === 'epc'
                   ? t('landing.epcFlowBadge', 'Post → Match → Review → Hire → Manage')
@@ -158,30 +152,28 @@ const WorkflowSection = () => {
           </div>
 
           {/* MOBILE LAYOUT (< 768px): Compact Horizontal Rows */}
-          <div className="block md:hidden bg-white rounded-2xl border border-slate-200 shadow-2xs divide-y divide-slate-100 overflow-hidden">
+          <div className="block md:hidden bg-white/[0.06] backdrop-blur-sm rounded-2xl border border-white/10 divide-y divide-white/10 overflow-hidden">
             {currentSteps.map((step, idx) => {
               const Icon = step.icon;
               return (
                 <div
                   key={idx}
-                  className="p-3 sm:p-3.5 flex items-start gap-3 hover:bg-slate-50/70 transition-colors"
+                  className="p-3.5 flex items-start gap-3 hover:bg-white/[0.06] transition-colors"
                 >
-                  {/* Left Column: Compact Step Number Badge + Icon */}
                   <div className="relative shrink-0 mt-0.5">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/70 shadow-2xs">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-lime-300 flex items-center justify-center border border-lime-400/30">
                       <Icon size={16} />
                     </div>
-                    <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-slate-900 text-white text-[9px] font-mono font-bold flex items-center justify-center ring-2 ring-white">
+                    <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-lime-400 text-orbit-navy text-[9px] font-mono font-bold flex items-center justify-center">
                       {idx + 1}
                     </span>
                   </div>
 
-                  {/* Main Column: Title + Short Description */}
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-snug">
+                    <h3 className="text-xs sm:text-sm font-bold text-white tracking-tight leading-snug">
                       {step.title}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-emerald-100/75 mt-0.5 leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -191,29 +183,29 @@ const WorkflowSection = () => {
           </div>
 
           {/* TABLET & DESKTOP LAYOUT (>= 768px): Responsive Grid Cards */}
-          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4">
             {currentSteps.map((step, idx) => {
               const Icon = step.icon;
               return (
                 <div
                   key={idx}
-                  className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:shadow-xs transition-all flex flex-col justify-between group"
+                  className="bg-white/[0.06] backdrop-blur-sm p-5 lg:p-4 xl:p-5 rounded-2xl border border-white/12 hover:border-lime-400/50 hover:bg-white/[0.09] transition-all duration-200 flex flex-col justify-between group min-w-0"
                 >
                   <div>
-                    <div className="flex items-center mb-2.5 sm:mb-3">
-                      <span className="text-xs font-bold font-mono text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md border border-emerald-200/80">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <span className="text-xs font-bold font-mono text-lime-300 bg-lime-400/10 px-2.5 py-0.5 rounded-full border border-lime-400/30">
                         {t('landing.stepLabel', 'Step')} {step.num}
                       </span>
                     </div>
 
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2.5 sm:mb-3 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-lime-300 border border-emerald-400/30 flex items-center justify-center mb-3.5 group-hover:bg-lime-400 group-hover:text-orbit-navy group-hover:border-lime-400 transition-colors">
                       <Icon size={18} />
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
+                    <h3 className="text-sm sm:text-base lg:text-[15px] xl:text-base font-bold text-white tracking-tight leading-snug">
                       {step.title}
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs text-emerald-100/75 mt-1.5 leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -221,59 +213,6 @@ const WorkflowSection = () => {
               );
             })}
           </div>
-
-          {/* Active Workflow Conversion CTA Strip */}
-          {activeWorkflow === 'epc' ? (
-            <div className="mt-5 sm:mt-7 p-4 sm:p-5.5 bg-slate-900 rounded-2xl text-white flex flex-col sm:flex-row items-center justify-between gap-3.5 sm:gap-4 border border-slate-800 shadow-sm">
-              <div className="text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400 mb-0.5">
-                  <Building2 size={13} />
-                  <span>{t('landing.epcMobilizationBadge', 'EPC Project Mobilization')}</span>
-                </div>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  {t('landing.epcMobilizationTitle', 'Ready to staff your renewable energy site?')}
-                </h4>
-                <p className="text-xs text-slate-300 mt-0.5">
-                  {t('landing.epcMobilizationDesc', 'Connect with certified solar and wind specialists with verified Skill Passports.')}
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto shrink-0">
-                <Link
-                  to={isAuthenticated && isCompany ? '/epc/technicians' : '/register?role=epc_company'}
-                  className="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 focus-ring group"
-                >
-                  <Building2 size={15} />
-                  <span>{t('landing.findTalentCta', 'Hire Skilled Technicians')}</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div className="mt-5 sm:mt-7 p-4 sm:p-5.5 bg-emerald-900 rounded-2xl text-white flex flex-col sm:flex-row items-center justify-between gap-3.5 sm:gap-4 border border-emerald-800 shadow-sm">
-              <div className="text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-200 mb-0.5">
-                  <Compass size={13} />
-                  <span>{t('landing.techCareerBadge', 'Technician Career Journey')}</span>
-                </div>
-                <h4 className="text-sm sm:text-base font-bold text-white">
-                  {t('landing.readyToFindOpportunities', 'Ready to find verified opportunities?')}
-                </h4>
-                <p className="text-xs text-emerald-100 mt-0.5">
-                  {t('landing.readyToFindOpportunitiesDesc', 'Build your profile, complete your skills assessment, and discover active solar and wind projects across India.')}
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full sm:w-auto shrink-0">
-                <Link
-                  to="/projects"
-                  className="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-emerald-50 text-slate-900 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition-all flex items-center justify-center gap-2 focus-ring group"
-                >
-                  <Compass size={15} className="text-emerald-700" />
-                  <span>{t('landing.exploreOpportunities', 'Explore Opportunities')}</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

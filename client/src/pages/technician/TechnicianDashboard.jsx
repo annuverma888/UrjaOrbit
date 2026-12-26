@@ -190,7 +190,7 @@ const TechnicianDashboard = () => {
   const isVerifiedTechnician = verifiedCertsCount > 0 || verifiedSkillsCount > 0;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-orbit-offwhite flex">
       {/* Sidebar with Drawer on Mobile */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -243,7 +243,7 @@ const TechnicianDashboard = () => {
           )}
 
           {/* 1. VERIFICATION / SKILL STATUS SUMMARY (Mobile Priority #1) */}
-          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-xs space-y-4">
+          <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/85 shadow-soft space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3.5">
                 {/* Profile Avatar */}
@@ -314,20 +314,14 @@ const TechnicianDashboard = () => {
                 </div>
               </div>
 
-              {/* Quick Actions (min 44px touch targets on mobile) */}
-              <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-2.5 shrink-0 pt-1 sm:pt-0">
+              {/* Primary Action */}
+              <div className="shrink-0 pt-1 sm:pt-0">
                 <Link
                   to="/technician/skill-passport"
-                  className="min-h-[44px] px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-xs hover:shadow transition-all flex items-center justify-center gap-1.5 focus-ring"
+                  className="min-h-[44px] px-4 py-2.5 btn-primary-gradient text-white rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 focus-ring"
                 >
                   <ShieldCheck size={16} />
                   <span>{t('navigation.skillPassport')}</span>
-                </Link>
-                <Link
-                  to="/technician/profile"
-                  className="min-h-[44px] px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center focus-ring"
-                >
-                  {t('technician.editProfile')}
                 </Link>
               </div>
             </div>
@@ -389,7 +383,7 @@ const TechnicianDashboard = () => {
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Card 1: Profile Completion */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+              <div className="kpi-card bg-white p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
@@ -406,7 +400,7 @@ const TechnicianDashboard = () => {
                 <div className="mt-3">
                   <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
                     <div
-                      className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-emerald-600 to-lime-500 h-full rounded-full transition-all duration-500"
                       style={{ width: `${profileCompletion}%` }}
                     />
                   </div>
@@ -417,7 +411,7 @@ const TechnicianDashboard = () => {
               </div>
 
               {/* Card 2: Verified Skills */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+              <div className="kpi-card bg-white p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
@@ -441,7 +435,7 @@ const TechnicianDashboard = () => {
               </div>
 
               {/* Card 3: Recommended Opportunities */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+              <div className="kpi-card bg-white p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
@@ -463,7 +457,7 @@ const TechnicianDashboard = () => {
               </div>
 
               {/* Card 4: Active Applications */}
-              <div className="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex flex-col justify-between">
+              <div className="kpi-card bg-white p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
@@ -724,7 +718,7 @@ const TechnicianDashboard = () => {
             {/* RIGHT 4 COLUMNS: Skill Passport (Priority #4), Next Action (Priority #5), Skills & Gap */}
             <div className="lg:col-span-4 space-y-6">
               {/* 4. DIGITAL SKILL PASSPORT CARD (Mobile Priority #4) */}
-              <div className="bg-gradient-to-br from-slate-900 via-slate-855 to-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-md space-y-3.5">
+              <div className="forest-navy-surface text-white rounded-2xl p-5 sm:p-6 border border-lime-400/25 shadow-forest-elevated card-lift space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
                     {t('skillPassport.registryTitle', 'Credential Hub')}
@@ -742,68 +736,6 @@ const TechnicianDashboard = () => {
                     {t('technician.passportSubtitle')}
                   </p>
                 </div>
-
-                <div className="pt-1">
-                  <Link
-                    to="/technician/skill-passport"
-                    className="w-full min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-colors focus-ring"
-                  >
-                    <ShieldCheck size={16} />
-                    <span>{t('technician.viewFullPassport', 'Access Skill Passport')}</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* 5. NEXT ACTION / COMPLETE YOUR PROFILE (Mobile Priority #5) */}
-              <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-xs space-y-3.5">
-                <div className="pb-2 border-b border-slate-100">
-                  <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                    <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span>{t('technician.recommendedOpportunities', 'Next Recommended Action')}</span>
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    {t('technician.recommendedDesc', 'Clear steps to increase your contractor match score.')}
-                  </p>
-                </div>
-
-                {actionItems.length === 0 ? (
-                  <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-2">
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck size={18} className="text-emerald-600 shrink-0" />
-                      <span className="font-bold">{t('technician.profileReadyNotice', 'Profile 100% Ready')}</span>
-                    </div>
-                    <p className="text-slate-600 text-[11px]">
-                      {t('technician.profileReadyNotice')}
-                    </p>
-                    <Link
-                      to="/technician/recommended"
-                      className="min-h-[44px] w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold transition-colors shadow-2xs"
-                    >
-                      <Compass size={14} />
-                      <span>{t('technician.recommendedProjects', 'View Recommended Projects')}</span>
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="space-y-2.5">
-                    {actionItems.slice(0, 3).map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="p-3 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors flex items-center justify-between gap-3 text-xs"
-                      >
-                        <div className="space-y-0.5 min-w-0">
-                          <h3 className="font-bold text-slate-800 text-xs sm:text-sm">{item.title}</h3>
-                          <p className="text-[11px] text-slate-500 leading-snug">{item.desc}</p>
-                        </div>
-                        <Link
-                          to={item.to}
-                          className="shrink-0 min-h-[38px] px-3 py-1.5 bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 rounded-lg text-xs font-bold transition-colors flex items-center justify-center"
-                        >
-                          {item.cta}
-                        </Link>
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
 
               {/* YOUR SKILLS SECTION */}
@@ -984,50 +916,6 @@ const TechnicianDashboard = () => {
                     ))}
                   </div>
                 )}
-              </div>
-
-              {/* QUICK ACTIONS */}
-              <div className="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-md space-y-4">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                    {t('common.actions', 'Quick Navigation')}
-                  </span>
-                  <h2 className="text-base font-bold text-white mt-1">{t('common.actions', 'Quick Actions')}</h2>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <Link
-                    to="/technician/skill-passport"
-                    className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl flex flex-col justify-between transition-colors focus-ring"
-                  >
-                    <ShieldCheck size={16} className="text-emerald-400 mb-1" />
-                    <span className="font-semibold text-white">{t('navigation.skillPassport')}</span>
-                  </Link>
-
-                  <Link
-                    to="/technician/recommended"
-                    className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl flex flex-col justify-between transition-colors focus-ring"
-                  >
-                    <Compass size={16} className="text-teal-400 mb-1" />
-                    <span className="font-semibold text-white">{t('technician.recommendedProjects')}</span>
-                  </Link>
-
-                  <Link
-                    to="/technician/assessments"
-                    className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl flex flex-col justify-between transition-colors focus-ring"
-                  >
-                    <Award size={16} className="text-amber-400 mb-1" />
-                    <span className="font-semibold text-white">{t('navigation.assessments')}</span>
-                  </Link>
-
-                  <Link
-                    to="/technician/profile"
-                    className="p-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl flex flex-col justify-between transition-colors focus-ring"
-                  >
-                    <User size={16} className="text-sky-400 mb-1" />
-                    <span className="font-semibold text-white">{t('technician.editProfile')}</span>
-                  </Link>
-                </div>
               </div>
             </div>
           </div>

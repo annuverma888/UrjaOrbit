@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Zap,
   Menu,
   X,
   ArrowRight,
@@ -18,6 +17,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import NotificationDropdown from './NotificationDropdown';
 import LanguageSelector from './LanguageSelector';
+import urjaorbitLogo from '../../assets/urjaorbit-logo.png';
 
 const Navbar = () => {
   const { t } = useTranslation();
@@ -88,7 +88,7 @@ const Navbar = () => {
     }
   };
 
-  // Nav Items specification: Home, For Technicians, For EPCs, How It Works, Skill Passport
+  // Nav Items: Home, Who It's For, How It Works, Projects, Skill Passport
   const navLinks = [
     {
       id: 'home',
@@ -98,20 +98,12 @@ const Navbar = () => {
       isActive: location.pathname === '/' && !activeSection,
     },
     {
-      id: 'technicians',
-      label: t('navigation.forTechnicians', 'For Technicians'),
+      id: 'who-is-it-for',
+      label: t('landing.whoIsItForTitle', 'Who It Is For'),
       type: 'section',
-      idVal: 'technicians',
-      path: '/#technicians',
-      isActive: location.pathname === '/' && activeSection === 'technicians',
-    },
-    {
-      id: 'epcs',
-      label: t('navigation.forEPCs', 'For EPCs'),
-      type: 'section',
-      idVal: 'epc-companies',
-      path: '/#epc-companies',
-      isActive: location.pathname === '/' && activeSection === 'epc-companies',
+      idVal: 'who-is-it-for',
+      path: '/#who-is-it-for',
+      isActive: location.pathname === '/' && activeSection === 'who-is-it-for',
     },
     {
       id: 'how-it-works',
@@ -122,13 +114,25 @@ const Navbar = () => {
       isActive: location.pathname === '/' && activeSection === 'how-it-works',
     },
     {
-      id: 'skill-passport',
-      label: t('navigation.skillPassport', 'Skill Passport'),
+      id: 'projects',
+      label: t('navigation.projects', 'Projects'),
       type: 'route',
-      path: '/verify/skill-passport',
-      isActive:
-        location.pathname.startsWith('/verify/skill-passport') ||
-        (location.pathname === '/' && activeSection === 'verified-skills'),
+      path: '/projects',
+      isActive: location.pathname.startsWith('/projects'),
+    },
+    {
+      id: 'about',
+      label: t('navigation.aboutUs', 'About Us'),
+      type: 'route',
+      path: '/about',
+      isActive: location.pathname === '/about',
+    },
+    {
+      id: 'contact',
+      label: t('navigation.contactUs', 'Contact Us'),
+      type: 'route',
+      path: '/contact',
+      isActive: location.pathname === '/contact',
     },
   ];
 
@@ -146,9 +150,6 @@ const Navbar = () => {
       const trackedSections = [
         'who-is-it-for',
         'how-it-works',
-        'technicians',
-        'epc-companies',
-        'verified-skills',
       ];
 
       let current = '';
@@ -211,8 +212,8 @@ const Navbar = () => {
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs'
-          : 'bg-white border-b border-slate-200/80 shadow-none'
+          ? 'bg-white/85 backdrop-blur-lg border-b border-slate-200/80 shadow-soft'
+          : 'bg-white/95 backdrop-blur-sm border-b border-slate-200/60'
       }`}
     >
       <nav
@@ -220,7 +221,7 @@ const Navbar = () => {
         role="navigation"
         aria-label="Main Navigation"
       >
-        {/* Left: RenewTech Workforce Brand Logo */}
+        {/* Left: UrjaOrbit Brand Logo */}
         <Link
           to="/"
           onClick={(e) => {
@@ -230,27 +231,18 @@ const Navbar = () => {
               setActiveSection('');
             }
           }}
-          className="flex items-center gap-2.5 sm:gap-3 group min-w-0 focus-ring rounded-xl py-1"
-          aria-label="RenewTech Workforce Home"
+          className="flex items-center group shrink-0 focus-ring rounded-xl py-1"
+          aria-label="UrjaOrbit Home"
         >
-          {/* Logo Badge with Clean Energy Zap SVG Icon */}
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-emerald-700 via-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-2xs transition-transform duration-200 group-hover:scale-105 shrink-0 ring-1 ring-emerald-500/20">
-            <Zap size={19} className="fill-white/90 text-white" />
-          </div>
-
-          {/* Logo Brand Typography */}
-          <div className="min-w-0">
-            <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 flex items-center gap-1 leading-tight truncate">
-              RenewTech <span className="text-emerald-600 font-extrabold">Workforce</span>
-            </span>
-            <span className="hidden sm:block text-[9px] text-slate-500 font-semibold tracking-wider uppercase leading-none mt-0.5 truncate">
-              Renewable Energy Talent Network
-            </span>
-          </div>
+          <img
+            src={urjaorbitLogo}
+            alt="UrjaOrbit"
+            className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03] shrink-0"
+          />
         </Link>
 
         {/* Center: Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs lg:text-sm font-semibold">
+        <div className="hidden md:flex items-center gap-0.5 lg:gap-1 xl:gap-1.5 text-xs lg:text-[13px] xl:text-sm font-semibold min-w-0">
           {navLinks.map((item) => {
             const isCurrent = item.isActive;
             return (
@@ -264,19 +256,13 @@ const Navbar = () => {
                     id: item.idVal,
                   })
                 }
-                className={`relative px-3 py-1.5 rounded-xl transition-all duration-150 flex items-center gap-1.5 focus-ring cursor-pointer select-none ${
+                className={`relative px-2.5 lg:px-3 py-1.5 rounded-xl transition-all duration-150 flex items-center whitespace-nowrap shrink-0 focus-ring cursor-pointer select-none ${
                   isCurrent
                     ? 'text-emerald-700 bg-emerald-50/90 font-bold shadow-2xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 font-semibold'
                 }`}
                 aria-current={isCurrent ? 'page' : undefined}
               >
-                {isCurrent && (
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"
-                    aria-hidden="true"
-                  />
-                )}
                 <span>{item.label}</span>
               </button>
             );
@@ -284,9 +270,9 @@ const Navbar = () => {
         </div>
 
         {/* Right: Authentication, Profile Actions & Global Language Selector */}
-        <div className="hidden md:flex items-center gap-2.5 lg:gap-3">
-          {/* Global Language Selector */}
-          <LanguageSelector />
+        <div className="hidden md:flex items-center gap-2 lg:gap-2.5 xl:gap-3 shrink-0">
+          {/* Global Language Selector — Homepage only */}
+          {location.pathname === '/' && <LanguageSelector />}
 
           {isAuthenticated ? (
             <div className="flex items-center gap-2 sm:gap-2.5">
@@ -341,7 +327,7 @@ const Navbar = () => {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-2xs hover:shadow transition-all focus-ring"
+                className="inline-flex items-center gap-1.5 px-4 py-2 btn-primary-gradient text-white rounded-xl text-xs font-bold transition-all focus-ring"
               >
                 <span>{t('navigation.getStarted', 'Get Started')}</span>
                 <ArrowRight size={14} />
@@ -403,16 +389,14 @@ const Navbar = () => {
                           id: item.idVal,
                         })
                       }
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-between min-h-[44px] cursor-pointer focus-ring ${
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center min-h-[44px] cursor-pointer focus-ring ${
                         isCurrent
                           ? 'text-emerald-700 bg-emerald-50 font-bold'
                           : 'text-slate-700 hover:text-emerald-700 hover:bg-slate-50'
                       }`}
+                      aria-current={isCurrent ? 'page' : undefined}
                     >
                       <span>{item.label}</span>
-                      {isCurrent && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-600" />
-                      )}
                     </button>
                   );
                 })}
@@ -420,8 +404,8 @@ const Navbar = () => {
 
               {/* Mobile Auth & Language Actions Strip */}
               <div className="pt-3 border-t border-slate-200/80 space-y-3">
-                {/* Mobile Language Selector */}
-                <LanguageSelector variant="mobile" />
+                {/* Mobile Language Selector — Homepage only */}
+                {location.pathname === '/' && <LanguageSelector variant="mobile" />}
 
                 {isAuthenticated ? (
                   <div className="space-y-2">

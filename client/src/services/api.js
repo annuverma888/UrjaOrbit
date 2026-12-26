@@ -125,4 +125,9 @@ export const adminAPI = {
   verifyCertificate: (id, data) => api.put(`/admin/certificates/${id}/verify`, data),
 };
 
+export const assistantAPI = {
+  chat: (data, config = {}) => api.post('/assistant/chat', data, config),
+  getStatus: (config = {}) => api.get('/assistant/status', config),
+};
+
 export default api;

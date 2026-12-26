@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
  * LogoutConfirmationModal
  * 
  * Reusable modal dialog confirming user intent before executing logout.
- * Conforms to RenewTech design system and WCAG accessibility standards.
+ * Conforms to UrjaOrbit design system and WCAG accessibility standards.
  */
 const LogoutConfirmationModal = ({
   isOpen = false,

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
-import LanguageSelector from '../../components/common/LanguageSelector';
 import {
   Wrench,
   Building2,
@@ -81,9 +80,9 @@ const ChooseRolePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      {/* Top Bar with Back Link and Language Selector */}
-      <div className="max-w-4xl mx-auto w-full mb-4 flex items-center justify-between">
+    <div className="min-h-screen auth-surface flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+      {/* Top Bar with Back Link */}
+      <div className="max-w-4xl mx-auto w-full mb-4 flex items-center justify-start">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 transition-colors focus-ring rounded-lg py-1 px-2"
@@ -92,7 +91,6 @@ const ChooseRolePage = () => {
           <ArrowLeft size={14} className="shrink-0" />
           <span>{t('auth.backToHome')}</span>
         </Link>
-        <LanguageSelector />
       </div>
 
       <div className="max-w-4xl mx-auto w-full">

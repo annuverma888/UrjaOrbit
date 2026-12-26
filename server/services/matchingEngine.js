@@ -1,5 +1,5 @@
 /**
- * RenewTech Workforce - Smart Multi-Factor AI & Rule-Based Matching Engine
+ * UrjaOrbit - Smart Multi-Factor AI & Rule-Based Matching Engine
  * 
  * Formula (100% Total Normalized Weight):
  * - Technical Skills Overlap:       35%

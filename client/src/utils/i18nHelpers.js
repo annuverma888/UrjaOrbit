@@ -1,6 +1,6 @@
 /**
  * i18nHelpers.js
- * Central presentation-layer translation helpers for RenewTech Workforce
+ * Central presentation-layer translation helpers for UrjaOrbit
  * Maps backend enum/status values and options to translated display labels
  */
 

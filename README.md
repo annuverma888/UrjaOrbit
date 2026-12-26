@@ -1,18 +1,19 @@
-# RenewTech Workforce
+# UrjaOrbit
 
-> **Connecting Verified Renewable Energy Talent with EPC Projects**  
-> A full-stack, enterprise-grade talent marketplace and workforce mobilization platform tailored for India's clean energy infrastructure — covering Solar PV, Wind, Battery Energy Storage Systems (BESS), and Green Hydrogen sites.
+> **Connecting Skills. Powering Renewable Energy.**  
+> UrjaOrbit is a smart digital platform that connects skilled renewable energy professionals with EPC companies and renewable energy projects through skill verification, intelligent matching, and digital skill passports.
 
 ---
 
 ## 1. Project Title & Tagline
-**RenewTech Workforce**  
-A dedicated renewable-energy workforce platform connecting skilled, certified technicians with EPC (Engineering, Procurement, and Construction) companies for efficient, verified field mobilization.
+**UrjaOrbit**  
+**Connecting Skills. Powering Renewable Energy.**  
+UrjaOrbit is a smart digital platform that connects skilled renewable energy professionals with EPC companies and renewable energy projects through skill verification, intelligent matching, and digital skill passports.
 
 ---
 
 ## 2. Project Overview
-RenewTech Workforce addresses the growing talent shortage and qualification gap across utility-scale and rooftop clean energy projects.
+UrjaOrbit addresses the growing talent shortage and qualification gap across utility-scale and rooftop clean energy projects.
 - **For Technicians:** An intuitive digital identity and career hub. Technicians register, build structured skill profiles, upload accredited certifications, take standardized competency assessments, receive matched project recommendations, and showcase a tamper-evident **Digital Skill Passport** with a dynamic, publicly verifiable QR code.
 - **For EPC Companies:** A streamlined contractor portal to post renewable energy projects, discover high-compatibility technicians using an 8-factor matching algorithm, review structured candidate applications, hire qualified talent, and manage real-time site rosters and daily shift logs.
 - **For Platform Administrators:** An administrative governance hub to audit and approve technician certifications, oversee active users and contractor profiles, resolve disputes, and maintain platform compliance.
@@ -30,7 +31,7 @@ The renewable energy sector faces acute hiring and operational bottlenecks:
 ---
 
 ## 4. Solution
-RenewTech Workforce delivers an integrated end-to-end digital lifecycle:
+UrjaOrbit delivers an integrated end-to-end digital lifecycle:
 
 ```
 [ TECHNICIAN ]                                 [ EPC COMPANY ]
@@ -83,6 +84,7 @@ Public QR Code Scan (Instant Site Verification)
 - **Public Project Directory:** Browsable marketplace of renewable energy projects accessible without authentication, featuring search by title, location, and renewable sector.
 - **Public Skill Passport Verification:** Dedicated public verification page (`/verify/skill-passport/:id`) accessible to any site supervisor or client without login.
 - **Mobile QR Scanner:** Built-in camera-based QR scanner allowing instant verification of physical or digital Skill Passports on mobile devices.
+- **UrjaOrbit AI Assistant (Voice & Text):** An intelligent, voice-enabled assistant available across all public and authenticated pages. Features browser speech recognition (English & Hindi), server-side multi-provider AI conversation guidance (Google Gemini, Groq, or OpenAI), speech synthesis with playback controls, and role-aware guidance for public visitors, technicians, EPC contractors, and admins.
 
 ---
 
@@ -98,7 +100,7 @@ Every registered technician receives a unique **Digital Skill Passport** identif
 ---
 
 ## 7. Matching System
-RenewTech Workforce uses a multi-factor weighted matching algorithm implemented in `server/services/matchingEngine.js`:
+UrjaOrbit uses a multi-factor weighted matching algorithm implemented in `server/services/matchingEngine.js`:
 
 | Matching Dimension | Weight | Description |
 | :--- | :---: | :--- |

@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { NotificationProvider } from './context/NotificationContext';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -34,6 +35,8 @@ const WorkforcePage = lazy(() => import('./pages/epc/WorkforcePage'));
 const ProjectListingPage = lazy(() => import('./pages/projects/ProjectListingPage'));
 const ProjectDetailsPage = lazy(() => import('./pages/projects/ProjectDetailsPage'));
 const SkillPassportVerificationPage = lazy(() => import('./pages/public/SkillPassportVerificationPage'));
+const AboutPage = lazy(() => import('./pages/public/AboutPage'));
+const ContactPage = lazy(() => import('./pages/public/ContactPage'));
 
 // Admin Pages (Lazy-loaded)
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
@@ -43,6 +46,9 @@ const AdminCompaniesPage = lazy(() => import('./pages/admin/AdminCompaniesPage')
 
 // Landing Page (Lazy-loaded)
 const LandingPage = lazy(() => import('./pages/LandingPage'));
+
+// AI Voice Assistant (Lazy-loaded)
+const RenewTechAIAssistant = lazy(() => import('./components/assistant/RenewTechAIAssistant'));
 
 // Protected Route Component
 const ProtectedRoute = ({ children, allowedRoles, allowPendingRole = false }) => {
@@ -104,6 +110,7 @@ const PublicOnlyRoute = ({ children }) => {
 
 function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <Router>
       <AuthProvider>
         <NotificationProvider>
@@ -130,6 +137,8 @@ function App() {
             <Route path="/signup" element={<Navigate to="/register" replace />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/projects" element={<ProjectListingPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/find-projects" element={<Navigate to="/projects" replace />} />
             <Route path="/projects/:id" element={<ProjectDetailsPage />} />
             <Route path="/technicians/:id" element={<TechnicianProfilePage />} />
@@ -365,9 +374,15 @@ function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <RenewTechAIAssistant />
+          </Suspense>
+        </ErrorBoundary>
       </NotificationProvider>
       </AuthProvider>
     </Router>
+    </MotionConfig>
   );
 }
 

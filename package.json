@@ -1,7 +1,7 @@
 {
   "name": "renewtech-workforce",
   "version": "1.0.0",
-  "description": "RenewTech Workforce - Connecting Verified Renewable Energy Talent with EPC Projects",
+  "description": "UrjaOrbit - Connecting Skills. Powering Renewable Energy.",
   "main": "server/server.js",
   "workspaces": [
     "client",
@@ -26,7 +26,7 @@
     "technicians",
     "skills-passport"
   ],
-  "author": "RenewTech Team",
+  "author": "UrjaOrbit Team",
   "license": "MIT",
   "dependencies": {
     "vite": "^5.2.13"

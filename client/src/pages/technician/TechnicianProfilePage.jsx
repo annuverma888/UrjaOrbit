@@ -1171,7 +1171,7 @@ const TechnicianProfilePage = () => {
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                           <div className="flex items-center gap-2 flex-wrap">
                             <h4 className="font-bold text-slate-900 text-sm">
-                              {assign.project?.projectName || 'RenewTech Deployment Project'}
+                              {assign.project?.projectName || 'UrjaOrbit Deployment Project'}
                             </h4>
                             <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/70 px-2 py-0.5 rounded border border-emerald-200">
                               Verified Platform Project
@@ -1973,7 +1973,7 @@ const TechnicianProfilePage = () => {
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
                 <span className="text-slate-400 block font-medium">Verified Email</span>
                 <span className="font-bold text-slate-800 mt-0.5 block break-all">
-                  {userData?.email || 'technician@renewtech.com'}
+                  {userData?.email || 'technician@urjaorbit.in'}
                 </span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">

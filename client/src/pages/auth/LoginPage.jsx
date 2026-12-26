@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Zap,
   Lock,
   Mail,
   ArrowRight,
@@ -11,14 +10,10 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  ShieldCheck,
-  Sun,
-  Wind,
-  Check,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
-import LanguageSelector from '../../components/common/LanguageSelector';
+import urjaorbitLogo from '../../assets/urjaorbit-logo.png';
 
 const LoginPage = () => {
   const { t } = useTranslation();
@@ -97,9 +92,9 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
-      {/* Top Navigation Bar: Back to Home & Global Language Selector */}
-      <div className="max-w-5xl mx-auto w-full mb-4 flex items-center justify-between">
+    <div className="min-h-screen auth-surface flex flex-col justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
+      {/* Top Navigation Bar: Back to Home */}
+      <div className="max-w-md mx-auto w-full mb-4 flex items-center justify-start">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 transition-colors focus-ring rounded-lg py-1 px-2"
@@ -108,101 +103,31 @@ const LoginPage = () => {
           <ArrowLeft size={14} className="shrink-0" />
           <span>{t('auth.backToHome', 'Back to Home')}</span>
         </Link>
-        <LanguageSelector />
       </div>
 
-      <div className="max-w-5xl mx-auto w-full bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        {/* DESKTOP LEFT: RenewTech branding & visual */}
-        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-10 text-white flex-col justify-between relative overflow-hidden">
-          {/* Subtle background ambient graphic */}
-          <div className="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -left-16 -bottom-16 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Top Brand */}
-          <div className="relative z-10">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-                <Zap size={22} />
-              </div>
-              <span className="text-xl font-black text-white tracking-tight">
-                RenewTech <span className="text-emerald-400">Workforce</span>
-              </span>
-            </Link>
-
-            <div className="mt-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800">
-                <ShieldCheck size={12} />
-                <span>{t('auth.verifiedNetworkBadge', 'Verified Clean Energy Network')}</span>
-              </span>
-              <h2 className="text-2xl font-black text-white tracking-tight leading-snug">
-                {t('auth.brandTagline', 'Powering Renewable Projects with Verified Skilled Talent')}
-              </h2>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {t('auth.brandSubtitle', 'Connect certified solar and wind technicians with utility-scale EPC projects across India.')}
-              </p>
-            </div>
-          </div>
-
-          {/* Center Graphic Card */}
-          <div className="relative z-10 my-8 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">
-                <Sun size={18} />
-              </div>
-              <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
-                <Wind size={18} />
-              </div>
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
-                <Zap size={18} />
-              </div>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-white/10 text-xs text-slate-300">
-              <div className="flex items-center gap-2">
-                <Check size={13} className="text-emerald-400 shrink-0" />
-                <span>{t('auth.featureAccredited', '100% Verified Accreditations & Licenses')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check size={13} className="text-emerald-400 shrink-0" />
-                <span>{t('auth.featurePassports', 'Tamper-proof Digital Skill Passports')}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check size={13} className="text-emerald-400 shrink-0" />
-                <span>{t('auth.featureMatching', 'Algorithmic EPC Project Matching')}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Security Note */}
-          <div className="relative z-10 text-[11px] text-slate-400 flex items-center gap-2">
-            <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-            <span>{t('auth.securityNotice', 'Enterprise Grade Security • 256-bit SSL Encryption')}</span>
-          </div>
+      {/* Centered Login Card */}
+      <div className="max-w-md mx-auto w-full bg-white rounded-2xl border border-slate-200/90 shadow-elevated overflow-hidden animate-fade-in-up">
+        <div className="h-1 w-full bg-gradient-to-r from-emerald-700 via-emerald-500 to-lime-400" />
+        <div className="p-6 sm:p-8 space-y-6">
+        {/* Brand Logo */}
+        <div className="text-center">
+          <Link to="/" className="inline-flex items-center justify-center focus-ring rounded-xl py-1" aria-label="UrjaOrbit Home">
+            <img
+              src={urjaorbitLogo}
+              alt="UrjaOrbit"
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+          </Link>
         </div>
 
-        {/* RIGHT / MOBILE MAIN: Login form */}
-        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
-          {/* Mobile branding header */}
-          <div className="lg:hidden text-center mb-6">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-                <Zap size={20} />
-              </div>
-              <span className="text-lg font-black text-slate-900 tracking-tight">
-                RenewTech <span className="text-emerald-600">Workforce</span>
-              </span>
-            </Link>
-          </div>
-
-          <div className="max-w-md w-full mx-auto space-y-6">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                {t('auth.login', 'Sign In')}
-              </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                {t('landing.heroSubtitle', 'Sign in to continue to your RenewTech Workforce account.')}
-              </p>
-            </div>
+        <div className="text-center">
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            {t('auth.login', 'Sign In')}
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+            Sign in to continue to your UrjaOrbit account.
+          </p>
+        </div>
 
             {/* Error & Success Feedback */}
             {(errorMessage || authError) && (
@@ -301,7 +226,7 @@ const LoginPage = () => {
               <button
                 type="submit"
                 disabled={loading || googleLoading}
-                className="w-full py-2.5 px-4 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer focus-ring"
+                className="w-full py-2.5 px-4 min-h-[46px] btn-primary-gradient text-white rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer focus-ring"
               >
                 <span>{loading ? t('auth.signingIn', 'Signing in...') : t('auth.login', 'Login')}</span>
                 <ArrowRight size={15} />
@@ -314,13 +239,6 @@ const LoginPage = () => {
                 {t('auth.register', 'Create one')}
               </Link>
             </div>
-
-            {/* Enterprise Security Footer */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-400">
-              <ShieldCheck size={14} className="text-emerald-600 shrink-0" />
-              <span>{t('auth.securityNotice', 'Enterprise Grade Security • 256-bit SSL Encryption')}</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>

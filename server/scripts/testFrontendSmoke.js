@@ -37,7 +37,7 @@ function fetchPage(path) {
 
 async function runFrontendSmoke() {
   console.log('===============================================================');
-  console.log('  RENEWTECH WORKFORCE — LIVE PRODUCTION FRONTEND SMOKE TEST   ');
+  console.log('  UrjaOrbit — LIVE PRODUCTION FRONTEND SMOKE TEST   ');
   console.log(`  Target Frontend: https://${FRONTEND_HOST}                    `);
   console.log('===============================================================\n');
 
@@ -60,7 +60,7 @@ async function runFrontendSmoke() {
     const root = await fetchPage('/');
     assert(root.status === 200, 'GET / returns 200 OK');
     assert(root.data.includes('<div id="root"></div>'), 'HTML contains #root mounting div');
-    assert(root.data.includes('RenewTech Workforce'), 'Title tag present: RenewTech Workforce');
+    assert(root.data.includes('UrjaOrbit'), 'Title tag present: UrjaOrbit');
 
     // Extract JS and CSS asset URLs
     const jsMatch = root.data.match(/src="(\/assets\/[^"]+\.js)"/);

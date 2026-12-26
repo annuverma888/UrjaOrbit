@@ -509,13 +509,13 @@ exports.getDigitalSkillPassport = async (req, res) => {
       ...platformAssignments
         .filter((a) => a.assignmentStatus === 'Completed')
         .map((a) => ({
-          projectName: a.project?.projectName || 'RenewTech Clean Energy Project',
+          projectName: a.project?.projectName || 'UrjaOrbit Clean Energy Project',
           projectType: a.project?.projectType || 'Solar',
           role: a.roleAssigned || 'Technician',
           location: a.project?.location || '',
           duration: 'Completed',
           verified: true,
-          source: 'RenewTech Platform Deployment',
+          source: 'UrjaOrbit Platform Deployment',
         })),
     ];
 
@@ -538,7 +538,7 @@ exports.getDigitalSkillPassport = async (req, res) => {
       issuedDate: profile.user.createdAt,
       lastUpdated: profile.updatedAt || new Date().toISOString(),
       scanDate: new Date().toISOString(),
-      verifiedBy: 'RenewTech Workforce',
+      verifiedBy: 'UrjaOrbit',
       technician: {
         _id: profile.user._id,
         id: profile.user._id,
@@ -603,7 +603,7 @@ exports.getDigitalSkillPassport = async (req, res) => {
         companyName: r.company?.name || 'Verified EPC Contractor',
         rating: r.overallRating,
       })),
-      verificationSeal: 'RenewTech Verified Renewable Workforce Authority',
+      verificationSeal: 'UrjaOrbit Verified Renewable Workforce Authority',
     };
 
     res.status(200).json({

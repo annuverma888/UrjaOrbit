@@ -1,6 +1,6 @@
-# RenewTech Workforce — Production Deployment Guide
+# UrjaOrbit — Production Deployment Guide
 
-A step-by-step, beginner-friendly guide to deploying the **RenewTech Workforce** platform to production:
+A step-by-step, beginner-friendly guide to deploying the **UrjaOrbit** platform to production:
 - **Backend API:** [Render](https://render.com) (Node.js + Express)
 - **Frontend SPA:** [Vercel](https://vercel.com) (React 18 + Vite)
 - **Authentication:** [Firebase Authentication](https://console.firebase.google.com) (Google OAuth & Email/Password)
@@ -14,7 +14,7 @@ A step-by-step, beginner-friendly guide to deploying the **RenewTech Workforce**
    ```bash
    git init
    git add .
-   git commit -m "feat: prepare RenewTech Workforce for production deployment"
+   git commit -m "feat: prepare UrjaOrbit for production deployment"
    ```
 
 2. Create a new repository on [GitHub](https://github.com/new) (e.g. `renewtech-workforce`).
@@ -72,6 +72,8 @@ If you are currently running MongoDB locally (`mongodb://127.0.0.1:27017/renewte
    | `JWT_SECRET` | `your_super_strong_random_jwt_secret` | 32+ character random string for token security |
    | `CLIENT_URL` | `https://your-frontend.vercel.app` | Your Vercel frontend URL (set after deploying frontend or update afterwards) |
    | `FRONTEND_URL` | `https://your-frontend.vercel.app` | Secondary alias for frontend origin |
+   | `GEMINI_API_KEY` | `your_gemini_api_key` | Recommended free AI key for Voice AI Assistant guidance (or `GROQ_API_KEY` / `OPENAI_API_KEY`) |
+   | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | (Optional) Gemini model name for AI Assistant |
 
 6. Under **Advanced Settings**, set **Health Check Path** to:
    ```
@@ -184,7 +186,7 @@ Once deployed, run through this quick checklist:
 ### E. Live Camera QR Scanner
 - On the Skill Passport card, click **Scan QR Code**.
 - When prompted, grant browser camera permissions.
-- The live camera viewfinder will stream frames and detect RenewTech Skill Passport QR codes, instantly navigating to the verification page.
+- The live camera viewfinder will stream frames and detect UrjaOrbit Skill Passport QR codes, instantly navigating to the verification page.
 
 ---
 
@@ -216,3 +218,49 @@ Backend (Render):
   - Start Command: node server.js
   - Health Check: /api/health
 ```
+
+---
+
+## 10. Voice AI Agent (UrjaOrbit AI Assistant) Configuration
+
+The platform features an integrated **UrjaOrbit AI Assistant** supporting both text chat and bilingual voice input/output (English and Hindi).
+
+### Integration Architecture
+- **Voice Input:** Browser Speech Recognition (Web Speech API — `SpeechRecognition` / `webkitSpeechRecognition`). Supported on Chrome, Edge, Safari, and compatible browsers. Microphone access begins strictly upon explicit user interaction.
+- **AI Conversation Engine:** Server-side multi-provider integration supporting Google Gemini (default recommended), Groq Cloud, and OpenAI. All API secrets remain on the backend and are never sent to the browser.
+- **Voice Output:** Browser Speech Synthesis (Web Speech API — `speechSynthesis`). Dynamically maps to installed English and Hindi voices. Includes playback controls (Play, Pause/Stop, Replay, Mute).
+- **Fallback:** In browsers where speech recognition or synthesis is unsupported, a seamless text-chat fallback is provided with friendly localized notices.
+
+### Supported AI Providers & Environment Variables
+
+You can use **any** of the following providers. The system will automatically detect and use whichever key is configured:
+
+| Provider | Variable | Cost / Billing | Setup URL |
+| :--- | :--- | :--- | :--- |
+| **Google Gemini (Recommended)** | `GEMINI_API_KEY` | **100% FREE** (No card / No billing required) | [aistudio.google.com](https://aistudio.google.com/) |
+| **Groq Cloud (Ultra-Fast)** | `GROQ_API_KEY` | **100% FREE** (No card / No billing required) | [console.groq.com](https://console.groq.com/) |
+| **OpenAI** | `OPENAI_API_KEY` | Paid ($5 minimum credits required) | [platform.openai.com](https://platform.openai.com/) |
+
+### Option A: Free with Google Gemini (Recommended)
+1. Go to [aistudio.google.com](https://aistudio.google.com/) and sign in with your Google account.
+2. Click **Get API key** → **Create API key**.
+3. In `server/.env` and `.env`, set:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   ```
+
+### Option B: Free with Groq Cloud
+1. Go to [console.groq.com](https://console.groq.com/) and sign in.
+2. Click **API Keys** → **Create API Key**.
+3. In `server/.env` and `.env`, set:
+   ```env
+   GROQ_API_KEY=gsk_...your_groq_key
+   GROQ_MODEL=llama-3.1-8b-instant
+   ```
+
+### Security and Privacy Protections
+1. **Read-Only Assistant:** The assistant cannot mutate the database, hire technicians, submit applications, upload certificates, or alter platform state.
+2. **Server-Side Auth Isolation:** Role personalization (Technician vs EPC vs Admin) is derived purely from verified JWT tokens verified on the server via `optionalAuth`, never from untrusted frontend headers.
+3. **Sliding-Window Rate Limiting:** Enforces max 30 requests/minute per client IP/user (`aiRateLimiter`) to prevent abuse and cost overruns.
+4. **Input Sanitization:** User queries are capped at 500 characters and prompt-injection defense guidelines are enforced in the system prompt.

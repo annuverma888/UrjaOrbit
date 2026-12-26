@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --in-oklab: ;
+  --orbit-navy: #081322;
+  --orbit-forest: #064e3b;
+  --orbit-emerald: #059669;
+  --orbit-lime: #84cc16;
+  --orbit-offwhite: #f7faf8;
+  --orbit-mint: #d1fae5;
+  --orbit-mist: #ecfdf5;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -13,7 +30,21 @@
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
-    @apply bg-slate-50 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white font-sans;
+    background-color: var(--orbit-offwhite);
+    @apply text-slate-900 antialiased selection:bg-emerald-600 selection:text-white font-sans;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  button:not(:disabled), a {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:disabled):active {
+      transform: scale(0.98);
+    }
   }
 }
 
@@ -45,61 +76,172 @@
 
   /* Standard Component Buttons */
   .renew-btn-primary {
-    @apply inline-flex items-center justify-center font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-2xs hover:shadow transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
+    @apply inline-flex items-center justify-center font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-emerald-glow hover:shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
   }
   .renew-btn-secondary {
-    @apply inline-flex items-center justify-center font-semibold rounded-xl bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-200 hover:border-slate-300 shadow-2xs transition-all duration-150 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
+    @apply inline-flex items-center justify-center font-semibold rounded-xl bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-200 hover:border-emerald-300 shadow-2xs transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer;
   }
   .renew-btn-ghost {
     @apply inline-flex items-center justify-center font-semibold rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors duration-150 cursor-pointer;
   }
-}
 
-/* Opening Intro & Homepage Separation */
-#homepage.homepage-hidden,
-.homepage-hidden {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  height: 0 !important;
-  overflow: hidden !important;
-  user-select: none !important;
-}
+  /* UrjaOrbit Brand Surfaces */
+  .hero-surface {
+    background-color: #f7faf8;
+    background-image:
+      radial-gradient(ellipse 68% 58% at 90% 8%, rgba(132, 204, 22, 0.12), transparent 60%),
+      radial-gradient(ellipse 64% 56% at 8% 92%, rgba(5, 150, 105, 0.12), transparent 62%),
+      radial-gradient(rgba(8, 19, 34, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px;
+  }
 
-#homepage.homepage-transitioning,
-.homepage-transitioning {
-  display: flex !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-  height: auto !important;
-  animation: homepageTransitionIn 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+  .auth-surface {
+    background-color: #f4f8f5;
+    background-image:
+      radial-gradient(ellipse 68% 55% at 14% 12%, rgba(5, 150, 105, 0.11), transparent 60%),
+      radial-gradient(ellipse 52% 48% at 88% 18%, rgba(132, 204, 22, 0.09), transparent 58%),
+      radial-gradient(ellipse 60% 50% at 82% 92%, rgba(8, 19, 34, 0.06), transparent 62%);
+  }
 
-#homepage.homepage-visible,
-.homepage-visible {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  height: auto !important;
-}
+  .navy-surface,
+  .forest-navy-surface {
+    background-color: #081322;
+    background-image:
+      radial-gradient(ellipse 62% 58% at 95% 4%, rgba(6, 95, 70, 0.62), transparent 60%),
+      radial-gradient(ellipse 46% 42% at 78% 14%, rgba(132, 204, 22, 0.16), transparent 58%),
+      radial-gradient(ellipse 56% 52% at 4% 96%, rgba(6, 78, 59, 0.48), transparent 60%);
+  }
 
-@keyframes homepageTransitionIn {
-  0% {
+  .sidebar-surface {
+    background-color: #081322;
+    background-image:
+      radial-gradient(ellipse 100% 40% at 50% 0%, rgba(6, 95, 70, 0.45), transparent 72%),
+      radial-gradient(ellipse 80% 30% at 0% 100%, rgba(6, 78, 59, 0.25), transparent 72%);
+  }
+
+  .text-energy-gradient {
+    background-image: linear-gradient(120deg var(--in-oklab), #064e3b, #059669, #4d7c0f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary-gradient {
+    background-image: linear-gradient(135deg var(--in-oklab), #065f46, #059669 60%, #10b981);
+    box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.46), 0 4px 10px -4px rgba(6, 95, 70, 0.24);
+  }
+  .btn-primary-gradient:hover {
+    background-image: linear-gradient(135deg var(--in-oklab), #064e3b, #047857 60%, #059669);
+    box-shadow: 0 14px 30px -10px rgba(5, 150, 105, 0.56), 0 6px 14px -4px rgba(132, 204, 22, 0.22);
+  }
+
+  .btn-lime-accent {
+    background-image: linear-gradient(135deg var(--in-oklab), #84cc16, #10b981);
+    color: #081322;
+    box-shadow: 0 12px 26px -8px rgba(132, 204, 22, 0.48), 0 4px 12px -4px rgba(5, 150, 105, 0.25);
+  }
+  .btn-lime-accent:hover {
+    background-image: linear-gradient(135deg var(--in-oklab), #a3e635, #34d399);
+    box-shadow: 0 16px 32px -10px rgba(163, 230, 53, 0.58), 0 6px 16px -4px rgba(16, 185, 129, 0.3);
+  }
+
+  /* Ambient glowing orb behind hero media (decorative, compositor-only) */
+  .energy-glow-orb {
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.26) 0%, rgba(132, 204, 22, 0.14) 45%, transparent 72%);
+  }
+
+  /* Subtle Card Lift & Premium Top Accent */
+  .card-lift {
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-lift:hover {
+      transform: translateY(-4px);
+    }
+  }
+  .card-lift:hover {
+    box-shadow: 0 18px 36px -14px rgba(6, 78, 59, 0.16), 0 6px 14px -6px rgba(8, 19, 34, 0.08);
+    border-color: rgba(16, 185, 129, 0.38);
+  }
+
+  .kpi-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg var(--in-oklab), #065f46, #10b981, #84cc16);
     opacity: 0;
-    transform: translateY(12px);
+    transition: opacity 220ms ease;
   }
-  100% {
+  .kpi-card:hover::before {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-body.intro-active {
-  overflow: hidden !important;
+/* Keyframes: subtle ambient energy drift, gentle float, and reveal */
+@keyframes orbit-reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
+@keyframes orbit-float-slow {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@keyframes orbit-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(-18px, 12px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-in-up {
+    animation: orbit-reveal-up 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-float-slow {
+    animation: orbit-float-slow 5.5s ease-in-out infinite;
+  }
+  .animate-aurora {
+    animation: orbit-aurora-drift 11s ease-in-out infinite;
+  }
+  .delay-100 {
+    animation-delay: 90ms;
+  }
+  .delay-200 {
+    animation-delay: 180ms;
+  }
+
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      animation: orbit-reveal-up auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 4% entry 34%;
+    }
+  }
+}
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {

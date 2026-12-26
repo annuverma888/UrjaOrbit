@@ -6,7 +6,6 @@ import { useAuth } from '../../context/AuthContext';
 import { technicianAPI } from '../../services/api';
 import NotificationDropdown from './NotificationDropdown';
 import Badge from './Badge';
-import LanguageSelector from './LanguageSelector';
 
 const Header = ({ title = 'Dashboard', subtitle = '', onMenuToggle, onMenuClick }) => {
   const navigate = useNavigate();
@@ -105,7 +104,7 @@ const Header = ({ title = 'Dashboard', subtitle = '', onMenuToggle, onMenuClick 
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between w-full max-w-full">
+    <header className="sticky top-0 z-30 bg-white/85 backdrop-blur-lg border-b border-slate-200/75 shadow-2xs px-3 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between w-full max-w-full">
       {/* Left: Mobile Toggle & Page Title */}
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
@@ -128,11 +127,8 @@ const Header = ({ title = 'Dashboard', subtitle = '', onMenuToggle, onMenuClick 
         </div>
       </div>
 
-      {/* Right: Actions, Language Selector, Availability Toggle & Notifications */}
+      {/* Right: Actions, Availability Toggle & Notifications */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-        {/* Global Language Selector */}
-        <LanguageSelector />
-
         {/* Availability Toggle for Technicians */}
         {isTechnician && (
           <div className="relative" ref={availDropdownRef}>

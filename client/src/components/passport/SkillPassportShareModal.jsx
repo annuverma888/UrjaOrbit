@@ -24,7 +24,7 @@ const SkillPassportShareModal = ({ isOpen, onClose, passport, verificationUrl })
   const url = verificationUrl || (typeof window !== 'undefined' ? window.location.href : '');
 
   const shareTitle = `${technicianName} - Verified Skill Passport (${passportId})`;
-  const shareText = `⚡ Verify ${technicianName}'s certified Skill Passport (${profession}) on RenewTech Workforce:\n${url}`;
+  const shareText = `⚡ Verify ${technicianName}'s certified Skill Passport (${profession}) on UrjaOrbit:\n${url}`;
 
   const handleCopy = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -41,7 +41,7 @@ const SkillPassportShareModal = ({ isOpen, onClose, passport, verificationUrl })
 
   const handleTelegramShare = () => {
     const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(
-      `⚡ Verify ${technicianName}'s certified Skill Passport (${passportId}) on RenewTech Workforce`
+      `⚡ Verify ${technicianName}'s certified Skill Passport (${passportId}) on UrjaOrbit`
     )}`;
     window.open(tgUrl, '_blank', 'noopener,noreferrer');
   };
@@ -53,7 +53,7 @@ const SkillPassportShareModal = ({ isOpen, onClose, passport, verificationUrl })
 
   const handleEmailShare = () => {
     const mailSubject = `Verified Renewable Energy Skill Passport - ${technicianName} (${passportId})`;
-    const mailBody = `Hello,\n\nPlease verify the certified Skill Passport credentials for ${technicianName} (${profession}) on RenewTech Workforce:\n\n${url}\n\nCredential ID: ${passportId}\nVerified by RenewTech Workforce Authority.`;
+    const mailBody = `Hello,\n\nPlease verify the certified Skill Passport credentials for ${technicianName} (${profession}) on UrjaOrbit:\n\n${url}\n\nCredential ID: ${passportId}\nVerified by UrjaOrbit Authority.`;
     const mailUrl = `mailto:?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
     window.location.href = mailUrl;
   };
@@ -65,7 +65,7 @@ const SkillPassportShareModal = ({ isOpen, onClose, passport, verificationUrl })
       try {
         await navigator.share({
           title: shareTitle,
-          text: `⚡ Verify ${technicianName}'s certified Skill Passport credentials (${passportId}) on RenewTech Workforce:`,
+          text: `⚡ Verify ${technicianName}'s certified Skill Passport credentials (${passportId}) on UrjaOrbit:`,
           url: url,
         });
         return;

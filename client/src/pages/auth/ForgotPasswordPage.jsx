@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import LanguageSelector from '../../components/common/LanguageSelector';
 import {
-  Zap,
   Mail,
   ArrowRight,
   ArrowLeft,
@@ -12,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { authAPI } from '../../services/api';
+import urjaorbitLogo from '../../assets/urjaorbit-logo.png';
 
 const ForgotPasswordPage = () => {
   const { t } = useTranslation();
@@ -38,9 +37,9 @@ const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      {/* Top Bar with Back Link and Language Selector */}
-      <div className="max-w-md mx-auto w-full mb-4 flex items-center justify-between">
+    <div className="min-h-screen auth-surface flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+      {/* Top Bar with Back Link */}
+      <div className="max-w-md mx-auto w-full mb-4 flex items-center justify-start">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 transition-colors focus-ring rounded-lg py-1 px-2"
@@ -49,19 +48,17 @@ const ForgotPasswordPage = () => {
           <ArrowLeft size={14} className="shrink-0" />
           <span>{t('auth.backToHome')}</span>
         </Link>
-        <LanguageSelector />
       </div>
 
       <div className="max-w-md mx-auto w-full">
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-              <Zap size={22} />
-            </div>
-            <span className="text-xl font-black text-slate-900 tracking-tight">
-              RenewTech <span className="text-emerald-600">Workforce</span>
-            </span>
+          <Link to="/" className="inline-flex items-center justify-center focus-ring rounded-xl py-1" aria-label="UrjaOrbit Home">
+            <img
+              src={urjaorbitLogo}
+              alt="UrjaOrbit"
+              className="h-10 w-auto object-contain"
+            />
           </Link>
 
           <h1 className="mt-5 text-2xl sm:text-3xl font-black tracking-tight text-slate-900">

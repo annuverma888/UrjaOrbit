@@ -9,16 +9,14 @@ import {
   FileCheck,
   Award,
   ShieldCheck,
-  History,
-  Settings,
   LogOut,
   PlusCircle,
   Briefcase,
   Users,
-  CheckCircle2,
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import urjaorbitLogoDark from '../../assets/urjaorbit-logo-dark.png';
 
 const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
   const navigate = useNavigate();
@@ -60,7 +58,7 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
     { to: '/technician/profile', label: t('navigation.profile', 'Profile'), icon: User },
     { to: '/technician/certificates', label: t('navigation.certificates', 'Certificates'), icon: FileCheck },
     { to: '/technician/assessments', label: t('navigation.assessments', 'Assessments'), icon: Award },
-    { to: '/technician/recommended', label: t('navigation.recommendedProjects', 'Recommended Projects'), icon: Compass },
+    { to: '/technician/recommended', label: t('navigation.recommended', 'Recommended'), icon: Compass },
     { to: '/technician/applications', label: t('navigation.applications', 'Applications'), icon: FileText },
     { to: '/technician/skill-passport', label: t('navigation.skillPassport', 'Skill Passport'), icon: ShieldCheck },
   ];
@@ -103,29 +101,26 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] sm:w-64 bg-slate-900 text-slate-300 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-72 max-w-[85vw] sm:w-64 sidebar-surface text-slate-300 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
-        } border-r border-slate-800`}
+        } border-r border-emerald-900/40`}
         aria-label="Navigation Sidebar"
       >
         {/* Sidebar Header */}
-        <div className="h-16 px-5 flex items-center justify-between border-b border-slate-800 shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold shadow-xs">
-              ⚡
-            </div>
-            <div>
-              <span className="font-extrabold text-white text-sm tracking-tight block">
-                RenewTech
-              </span>
-              <span className="block text-[9px] uppercase tracking-wider text-emerald-400 font-semibold">
-                {isTechnician
-                  ? t('technician.dashboard', 'Technician Portal')
-                  : isCompany
-                  ? t('epc.dashboard', 'EPC Portal')
-                  : t('admin.dashboard', 'Admin Portal')}
-              </span>
-            </div>
+        <div className="h-[68px] px-5 flex items-center justify-between border-b border-white/[0.08] shrink-0">
+          <div className="flex flex-col items-start min-w-0">
+            <img
+              src={urjaorbitLogoDark}
+              alt="UrjaOrbit"
+              className="h-7 w-auto object-contain"
+            />
+            <span className="mt-1 pl-0.5 text-[9px] uppercase tracking-wider text-emerald-300/80 font-semibold leading-none">
+              {isTechnician
+                ? t('technician.dashboard', 'Technician Portal')
+                : isCompany
+                ? t('epc.dashboard', 'EPC Portal')
+                : t('admin.dashboard', 'Admin Portal')}
+            </span>
           </div>
           <button
             type="button"
@@ -170,10 +165,10 @@ const Sidebar = ({ isOpen = false, onClose = () => {} }) => {
                     (item.to === '/technician/skill-passport' &&
                       typeof window !== 'undefined' &&
                       window.location.pathname.includes('/technician/passport'));
-                  return `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold min-h-[44px] transition-colors ${
+                  return `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold min-h-[44px] transition-all ${
                     isCurrent
-                      ? 'bg-emerald-600 text-white font-bold shadow-xs'
-                      : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                      ? 'btn-primary-gradient text-white font-bold border-l-2 border-lime-400'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'
                   }`;
                 }}
               >

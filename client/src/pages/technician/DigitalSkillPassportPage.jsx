@@ -94,13 +94,13 @@ const DigitalSkillPassportPage = () => {
       issuedDate: currentUser?.createdAt || new Date().toISOString(),
       lastUpdated: new Date().toISOString(),
       scanDate: new Date().toISOString(),
-      verifiedBy: 'RenewTech Workforce',
-      verificationSeal: 'RenewTech Verified Renewable Workforce Authority',
+      verifiedBy: 'UrjaOrbit',
+      verificationSeal: 'UrjaOrbit Verified Renewable Workforce Authority',
       technician: {
         _id: currentUser?.id || currentUser?._id,
         id: currentUser?.id || currentUser?._id,
         name: currentUser?.name || 'Verified Technician',
-        email: currentUser?.email || 'technician@renewtech.io',
+        email: currentUser?.email || 'technician@urjaorbit.in',
         phone: currentUser?.phone || '',
         profilePhoto: currentUser?.profilePhoto || null,
         profession: currentUser?.profession || 'Certified Solar PV Wireman',
@@ -444,7 +444,7 @@ const DigitalSkillPassportPage = () => {
                         </span>
                       </div>
                       <h2 className="text-lg sm:text-2xl font-bold tracking-tight text-white mt-1">
-                        RenewTech Digital Skill Passport
+                        UrjaOrbit Digital Skill Passport
                       </h2>
                       <p className="text-xs text-emerald-300/80">
                         Renewable Energy Verified Workforce Authority
@@ -832,10 +832,10 @@ const DigitalSkillPassportPage = () => {
                   <div className="bg-emerald-50/60 rounded-2xl p-4 sm:p-5 border border-emerald-200 text-xs space-y-2">
                     <div className="flex items-center gap-2 text-emerald-800 font-bold">
                       <ShieldCheck size={16} className="text-emerald-600" />
-                      <span>RenewTech Standards Guarantee</span>
+                      <span>UrjaOrbit Standards Guarantee</span>
                     </div>
                     <p className="text-emerald-950/80 text-[11px] leading-relaxed">
-                      This Digital Skill Passport represents cryptographically anchored credentials verified by certified training bodies and EPC contractors on the RenewTech platform.
+                      This Digital Skill Passport represents cryptographically anchored credentials verified by certified training bodies and EPC contractors on the UrjaOrbit platform.
                     </p>
                     <div className="pt-1 text-[10px] font-mono text-emerald-700">
                       Authority Seal: RT-STD-2026-IN
@@ -849,7 +849,7 @@ const DigitalSkillPassportPage = () => {
                 <div className="flex items-center gap-2">
                   <ShieldCheck size={16} className="text-emerald-400" />
                   <span>
-                    Authenticated by <strong>RenewTech Renewable Workforce Standards Board</strong>
+                    Authenticated by <strong>UrjaOrbit Renewable Workforce Standards Board</strong>
                   </span>
                 </div>
                 <span className="text-[11px] text-slate-400 font-mono">

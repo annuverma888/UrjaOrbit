@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { technicianAPI } from '../../services/api';
 import SkillPassportScannerModal from '../../components/passport/SkillPassportScannerModal';
-import LanguageSelector from '../../components/common/LanguageSelector';
+import urjaorbitIconDark from '../../assets/urjaorbit-icon-dark.png';
 
 const formatDate = (dateString) => {
   if (!dateString) return 'Official Record';
@@ -208,16 +208,13 @@ const SkillPassportVerificationPage = () => {
   if (notFound || (!passport && !verificationFailed && !error)) {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
-        <div className="mb-4">
-          <LanguageSelector />
-        </div>
         <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-200 shadow-xl text-center space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mx-auto">
             <XCircle size={32} />
           </div>
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              {t('skillPassport.registryTitle', 'RenewTech Workforce Registry')}
+              {t('skillPassport.registryTitle', 'UrjaOrbit Registry')}
             </span>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
               {t('empty.noProjectsFound', 'Skill Passport Not Found')}
@@ -261,16 +258,13 @@ const SkillPassportVerificationPage = () => {
   if (verificationFailed) {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
-        <div className="mb-4">
-          <LanguageSelector />
-        </div>
         <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-amber-200 shadow-xl text-center space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center mx-auto">
             <AlertTriangle size={32} />
           </div>
           <div>
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-              {t('skillPassport.registryTitle', 'RenewTech Workforce Registry')}
+              {t('skillPassport.registryTitle', 'UrjaOrbit Registry')}
             </span>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
               {t('skillPassport.inactiveBadge', 'Passport Verification Inactive')}
@@ -285,7 +279,7 @@ const SkillPassportVerificationPage = () => {
             </div>
           )}
           <div className="text-[11px] text-slate-500 border-t border-slate-100 pt-3">
-            Please contact RenewTech Workforce Administration or the issuing EPC contractor for compliance verification.
+            Please contact UrjaOrbit Administration or the issuing EPC contractor for compliance verification.
           </div>
         </div>
       </div>
@@ -296,9 +290,6 @@ const SkillPassportVerificationPage = () => {
   if (error && !passport) {
     return (
       <div className="min-h-screen bg-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
-        <div className="mb-4">
-          <LanguageSelector />
-        </div>
         <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-rose-200 shadow-xl text-center space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center mx-auto">
             <AlertTriangle size={32} />
@@ -343,15 +334,17 @@ const SkillPassportVerificationPage = () => {
       `}</style>
 
       {/* Official Registry Public Header */}
-      <header className="bg-slate-900 text-white px-4 sm:px-6 py-4 border-b border-slate-800 shadow-sm no-print">
+      <header className="forest-navy-surface text-white px-4 sm:px-6 py-4 border-b border-lime-400/20 shadow-soft no-print">
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-sm shadow-xs shrink-0">
-              ⚡
-            </div>
+            <img
+              src={urjaorbitIconDark}
+              alt="UrjaOrbit"
+              className="w-9 h-9 object-contain shrink-0"
+            />
             <div>
               <div className="text-sm font-bold tracking-tight text-white">
-                RenewTech Workforce
+                UrjaOrbit
               </div>
               <div className="text-[11px] text-emerald-400 font-medium">
                 {t('skillPassport.verificationAuthority', 'Skill Passport Verification Authority')}
@@ -360,9 +353,6 @@ const SkillPassportVerificationPage = () => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 w-full sm:w-auto">
-            {/* Public Page Language Selector */}
-            <LanguageSelector variant="dark" />
-
             <button
               type="button"
               onClick={() => setScannerModalOpen(true)}
@@ -420,7 +410,7 @@ const SkillPassportVerificationPage = () => {
                   ✓ Skill Passport Verified
                 </h1>
                 <p className="text-xs text-emerald-300/80 mt-0.5">
-                  This credential has been successfully authenticated by RenewTech Workforce.
+                  This credential has been successfully authenticated by UrjaOrbit.
                 </p>
               </div>
             </div>
@@ -727,7 +717,7 @@ const SkillPassportVerificationPage = () => {
               <div className="p-3 bg-white rounded-xl border border-slate-200">
                 <span className="text-[10px] text-slate-400 block font-medium">Verification Authority</span>
                 <span className="font-semibold text-slate-900 mt-0.5 block">
-                  RenewTech Workforce Standards Board
+                  UrjaOrbit Standards Board
                 </span>
               </div>
               <div className="p-3 bg-white rounded-xl border border-slate-200">
@@ -759,7 +749,7 @@ const SkillPassportVerificationPage = () => {
       {/* Public Footer */}
       <footer className="py-5 text-center text-xs text-slate-400 border-t border-slate-200 bg-white no-print">
         <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span>RenewTech Workforce • Clean Energy EPC Verification Authority</span>
+          <span>UrjaOrbit • Clean Energy EPC Verification Authority</span>
           <span className="font-mono text-[11px]">Public Registry Valid</span>
         </div>
       </footer>

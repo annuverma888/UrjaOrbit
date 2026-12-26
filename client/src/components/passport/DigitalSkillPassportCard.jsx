@@ -9,7 +9,6 @@ import {
   MapPin,
   Briefcase,
   Star,
-  Zap,
   Copy,
   Check,
 } from 'lucide-react';
@@ -17,6 +16,7 @@ import Badge from '../common/Badge';
 import RatingStars from '../common/RatingStars';
 import { useTranslation } from 'react-i18next';
 import { getStatusLabel, getSectorLabel } from '../../utils/i18nHelpers';
+import urjaorbitIconDark from '../../assets/urjaorbit-icon-dark.png';
 
 const DigitalSkillPassportCard = ({ passport }) => {
   const { t } = useTranslation();
@@ -115,15 +115,19 @@ const DigitalSkillPassportCard = ({ passport }) => {
       className="bg-white rounded-3xl border-2 border-emerald-600/30 shadow-xl overflow-hidden relative max-w-4xl mx-auto"
     >
       {/* Decorative Top Passport Banner */}
-      <div className="bg-gradient-to-r from-emerald-950 via-teal-900 to-slate-900 px-6 py-6 text-white border-b border-emerald-800/40">
+      <div className="forest-navy-surface px-6 py-6 text-white border-b border-lime-400/25">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 shadow-inner shrink-0">
-              <Zap size={26} />
+            <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-lime-400/25 flex items-center justify-center p-1.5 shadow-inner shrink-0">
+              <img
+                src={urjaorbitIconDark}
+                alt="UrjaOrbit"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] tracking-widest font-black uppercase bg-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded border border-emerald-400/30">
+                <span className="text-[10px] tracking-widest font-black uppercase bg-lime-400/15 text-lime-300 px-2 py-0.5 rounded-full border border-lime-400/35">
                   Official Credential
                 </span>
                 <span className="text-xs text-slate-300 font-mono font-semibold">
@@ -131,7 +135,7 @@ const DigitalSkillPassportCard = ({ passport }) => {
                 </span>
               </div>
               <h1 className="text-lg sm:text-2xl font-black tracking-tight mt-1">
-                RENEWTECH DIGITAL SKILL PASSPORT
+                UrjaOrbit <span className="uppercase">Digital Skill Passport</span>
               </h1>
               <p className="text-xs text-emerald-200/80">
                 National Renewable Energy EPC Verification Authority
@@ -360,7 +364,7 @@ const DigitalSkillPassportCard = ({ passport }) => {
       <div className="px-6 py-4 bg-slate-900 text-slate-300 text-xs flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-slate-800">
         <div className="flex items-center gap-2">
           <ShieldCheck size={16} className="text-emerald-400" />
-          <span>✓ Authenticated by <strong>RenewTech Renewable Workforce Standards Board</strong></span>
+          <span>✓ Authenticated by <strong>UrjaOrbit Renewable Workforce Standards Board</strong></span>
         </div>
         <span className="text-[10px] text-slate-400 font-mono">
           ID: {passportId} • Public Registry Valid

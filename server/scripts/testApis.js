@@ -27,7 +27,7 @@ function request(options, data = null) {
 
 async function runTests() {
   console.log('====================================================');
-  console.log('   RENEWTECH WORKFORCE - BACKEND API TEST SUITE     ');
+  console.log('   UrjaOrbit - BACKEND API TEST SUITE     ');
   console.log('====================================================\n');
 
   let passed = 0;

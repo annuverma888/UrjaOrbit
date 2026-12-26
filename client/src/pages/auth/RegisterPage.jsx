@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Zap,
   Lock,
   Mail,
   User,
@@ -12,14 +11,12 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
-  ShieldCheck,
   Wrench,
   Building2,
-  Check,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import GoogleSignInButton from '../../components/auth/GoogleSignInButton';
-import LanguageSelector from '../../components/common/LanguageSelector';
+import urjaorbitLogo from '../../assets/urjaorbit-logo.png';
 
 const RegisterPage = () => {
   const { t } = useTranslation();
@@ -152,9 +149,9 @@ const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
-      {/* Top Navigation Bar: Back to Home & Global Language Selector */}
-      <div className="max-w-5xl mx-auto w-full mb-4 flex items-center justify-between">
+    <div className="min-h-screen auth-surface flex flex-col justify-center py-6 sm:py-12 px-4 sm:px-6 lg:px-8">
+      {/* Top Navigation Bar: Back to Home */}
+      <div className="max-w-md mx-auto w-full mb-4 flex items-center justify-start">
         <Link
           to="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 transition-colors focus-ring rounded-lg py-1 px-2"
@@ -163,109 +160,31 @@ const RegisterPage = () => {
           <ArrowLeft size={14} className="shrink-0" />
           <span>{t('auth.backToHome', 'Back to Home')}</span>
         </Link>
-        <LanguageSelector />
       </div>
 
-      <div className="max-w-5xl mx-auto w-full bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        {/* DESKTOP LEFT: Branding & Role Highlights */}
-        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 p-10 text-white flex-col justify-between relative overflow-hidden">
-          <div className="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -left-16 -bottom-16 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          {/* Top Brand */}
-          <div className="relative z-10">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-                <Zap size={22} />
-              </div>
-              <span className="text-xl font-black text-white tracking-tight">
-                RenewTech <span className="text-emerald-400">Workforce</span>
-              </span>
-            </Link>
-
-            <div className="mt-8 space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800">
-                <ShieldCheck size={12} />
-                <span>{t('auth.verifiedNetworkBadge', 'Verified Clean Energy Network')}</span>
-              </span>
-              <h2 className="text-2xl font-black text-white tracking-tight leading-snug">
-                {t('landing.heroHeading', "Join India's Leading Renewable Energy Network")}
-              </h2>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {t('auth.brandSubtitle', 'Connect certified field technicians with verified EPC developers and utility-scale projects.')}
-              </p>
-            </div>
-          </div>
-
-          {/* Role Comparison Visual Card */}
-          <div className="relative z-10 my-8 p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-3.5">
-            <div className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
-              {selectedRole === 'technician' ? t('auth.roleTechnicianTitle', 'Technician Account') : t('auth.roleEpcTitle', 'EPC Company Account')}
-            </div>
-
-            {selectedRole === 'technician' ? (
-              <div className="space-y-2 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleTechnicianF1', 'Verified Skill Passport & QR verification')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleTechnicianF2', 'Access to Solar PV, Wind & BESS projects')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleTechnicianF3', 'Direct contractor hiring & transparent terms')}</span>
-                </div>
-              </div>
-            ) : (
-              <div className="space-y-2 text-xs text-slate-300">
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleEpcF1', 'Hire pre-screened & certified field specialists')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleEpcF2', 'Post and manage multi-MW renewable sites')}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check size={13} className="text-emerald-400 shrink-0" />
-                  <span>{t('auth.roleEpcF3', 'Milestone tracking & streamlined project rosters')}</span>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Bottom Security Note */}
-          <div className="relative z-10 text-[11px] text-slate-400 flex items-center gap-2">
-            <ShieldCheck size={14} className="text-emerald-400 shrink-0" />
-            <span>{t('auth.securityNotice', 'Zero Fake Credentials • Encrypted Data Privacy')}</span>
-          </div>
+      {/* Centered Registration Card */}
+      <div className="max-w-md mx-auto w-full bg-white rounded-2xl border border-slate-200/90 shadow-elevated overflow-hidden animate-fade-in-up">
+        <div className="h-1 w-full bg-gradient-to-r from-emerald-700 via-emerald-500 to-lime-400" />
+        <div className="p-6 sm:p-8 space-y-6">
+        {/* Brand Logo */}
+        <div className="text-center">
+          <Link to="/" className="inline-flex items-center justify-center focus-ring rounded-xl py-1" aria-label="UrjaOrbit Home">
+            <img
+              src={urjaorbitLogo}
+              alt="UrjaOrbit"
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+          </Link>
         </div>
 
-        {/* RIGHT / MOBILE MAIN: Registration Form */}
-        <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
-          {/* Mobile branding header */}
-          <div className="lg:hidden text-center mb-6">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shrink-0">
-                <Zap size={20} />
-              </div>
-              <span className="text-lg font-black text-slate-900 tracking-tight">
-                RenewTech <span className="text-emerald-600">Workforce</span>
-              </span>
-            </Link>
-          </div>
-
-          <div className="max-w-md w-full mx-auto space-y-6">
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                {t('auth.createAccount', 'Create Your Account')}
-              </h1>
-              <p className="mt-1 text-xs sm:text-sm text-slate-500">
-                {t('landing.heroSubtitle', 'Join the renewable-energy workforce network.')}
-              </p>
-            </div>
+        <div className="text-center">
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            {t('auth.createAccount', 'Create Your Account')}
+          </h1>
+          <p className="mt-1 text-xs sm:text-sm text-slate-500">
+            {t('auth.registerSubtitle', 'Create your UrjaOrbit account to get started.')}
+          </p>
+        </div>
 
             {/* Error & Success Feedback */}
             {(errorMessage || authError) && (
@@ -404,7 +323,7 @@ const RegisterPage = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="user@renewtech.com"
+                    placeholder="user@urjaorbit.in"
                     autoComplete="email"
                     className="w-full text-xs sm:text-sm pl-10 pr-3 py-2.5 min-h-[44px] border border-slate-200 rounded-xl focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
                   />
@@ -487,7 +406,7 @@ const RegisterPage = () => {
               <button
                 type="submit"
                 disabled={loading || googleLoading}
-                className="w-full py-2.5 px-4 min-h-[44px] bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer focus-ring mt-2"
+                className="w-full py-2.5 px-4 min-h-[46px] btn-primary-gradient text-white rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer focus-ring mt-2"
               >
                 <span>{loading ? t('auth.signingUp', 'Creating Account...') : t('auth.register', 'Create Account')}</span>
                 <ArrowRight size={15} />
@@ -500,7 +419,6 @@ const RegisterPage = () => {
                 {t('auth.login', 'Login')}
               </Link>
             </div>
-          </div>
         </div>
       </div>
     </div>

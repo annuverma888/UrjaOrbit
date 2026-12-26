@@ -57,7 +57,7 @@ function request({ path, method = 'GET', headers = {}, body = null }) {
 
 async function runProductionSmoke() {
   console.log('===============================================================');
-  console.log('  RENEWTECH WORKFORCE — LIVE PRODUCTION BACKEND SMOKE TEST     ');
+  console.log('  UrjaOrbit — LIVE PRODUCTION BACKEND SMOKE TEST     ');
   console.log(`  Target Backend:  https://${BASE_URL}                        `);
   console.log(`  Origin Header:   ${FRONTEND_ORIGIN}                         `);
   console.log('===============================================================\n');

@@ -3,44 +3,12 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   QrCode,
-  ShieldCheck,
-  UserCheck,
-  Award,
-  History,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
 
 const VerifiedSkillsSection = () => {
   const { t } = useTranslation();
-
-  const passportComponents = [
-    {
-      title: t('landing.passportStep1Title', 'Overview'),
-      desc: t('landing.passportStep1Desc', 'View technician experience and professional details.'),
-      icon: UserCheck,
-    },
-    {
-      title: t('landing.passportStep2Title', 'Verified Skills & Competencies'),
-      desc: t('landing.passportStep2Desc', 'Review assessed technical skills.'),
-      icon: Award,
-    },
-    {
-      title: t('landing.passportStep3Title', 'Audited Certifications'),
-      desc: t('landing.passportStep3Desc', 'Review certification and verification status.'),
-      icon: ShieldCheck,
-    },
-    {
-      title: t('landing.passportStep4Title', 'Project Experience'),
-      desc: t('landing.passportStep4Desc', 'See relevant renewable-energy project history.'),
-      icon: History,
-    },
-    {
-      title: t('landing.passportStep5Title', 'Public QR Verification'),
-      desc: t('landing.passportStep5Desc', 'Scan unique QR code to view live verification status.'),
-      icon: QrCode,
-    },
-  ];
 
   const verificationBenefits = [
     t('landing.benefitStandardizedSkills', 'Standardized Skill Competencies'),
@@ -52,11 +20,11 @@ const VerifiedSkillsSection = () => {
   return (
     <section
       id="verified-skills"
-      className="py-10 sm:py-16 lg:py-20 bg-white text-slate-900 scroll-mt-[70px] border-b border-slate-200"
+      className="py-14 sm:py-20 lg:py-16 xl:py-20 bg-orbit-offwhite text-slate-900 scroll-mt-[70px] border-b border-emerald-900/10"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section 1 Header */}
-        <div className="text-center max-w-2xl sm:max-w-3xl mx-auto mb-5 sm:mb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl sm:max-w-3xl mx-auto mb-6 sm:mb-8">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
             {t('landing.trustBadge', 'Trust & Verification')}
           </span>
@@ -71,46 +39,13 @@ const VerifiedSkillsSection = () => {
           </p>
         </div>
 
-        {/* Section 1: Single Shared Container for Passport Categories */}
-        <div className="max-w-2xl sm:max-w-3xl mx-auto w-full min-w-0 bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-2xs overflow-hidden mb-8 sm:mb-12">
-          <div className="divide-y divide-slate-100">
-            {passportComponents.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={idx}
-                  className="p-3.5 sm:p-4 flex items-start gap-3 sm:gap-3.5 hover:bg-slate-50/70 transition-colors"
-                >
-                  {/* Left Column: Aligned Icon */}
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/70 shadow-2xs shrink-0 mt-0.5">
-                    <Icon size={16} />
-                  </div>
-
-                  {/* Text Column: Title + Concise Description */}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 tracking-tight leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Section 2: Transparent Skill Credentials at a Glance */}
-        <div className="max-w-5xl lg:max-w-6xl mx-auto w-full min-w-0 bg-slate-50/90 rounded-2xl sm:rounded-3xl border border-slate-200/90 p-5 sm:p-7 lg:p-9 shadow-2xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center w-full min-w-0">
+        {/* Single Unified Skill Passport Showcase */}
+        <div className="max-w-5xl lg:max-w-6xl mx-auto w-full min-w-0 bg-gradient-to-br from-emerald-50/50 via-white to-slate-50 rounded-3xl border border-emerald-100/90 p-5 sm:p-8 lg:p-8 xl:p-10 shadow-soft">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 items-center w-full min-w-0">
             {/* Left: Credential Summary & Verification Benefits */}
             <div className="lg:col-span-7 flex flex-col justify-between space-y-4 sm:space-y-5 w-full min-w-0">
               <div className="w-full min-w-0">
-                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 sm:px-3 py-1 rounded-full border border-emerald-200">
-                  {t('landing.transparentSkillEyebrow', 'TRANSPARENT SKILL TRANSPARENCY')}
-                </span>
-                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight mt-2.5 leading-snug">
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
                   {t('landing.verifiedCredentialsHeading', 'Verified Technical Credentials at a Glance')}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed max-w-xl">
@@ -142,7 +77,7 @@ const VerifiedSkillsSection = () => {
               <div className="pt-0.5 sm:pt-1 w-full min-w-0">
                 <Link
                   to="/verify/skill-passport"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-xs hover:shadow focus-ring group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 btn-primary-gradient text-white font-bold rounded-xl text-xs sm:text-sm transition-all focus-ring group"
                 >
                   <QrCode size={16} className="shrink-0" />
                   <span>{t('landing.verifyPassportCta', 'Verify Any Skill Passport')}</span>
@@ -152,89 +87,85 @@ const VerifiedSkillsSection = () => {
             </div>
 
             {/* Right: Skill Passport Preview Card */}
-            <div className="lg:col-span-5 w-full min-w-0 bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-md flex flex-col justify-between">
+            <div className="lg:col-span-5 w-full min-w-0 forest-navy-surface text-white rounded-3xl p-5 sm:p-6 border border-lime-400/25 shadow-forest-elevated card-lift flex flex-col justify-between">
               {/* Header */}
-              <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
+              <div className="flex flex-wrap sm:flex-nowrap items-start sm:items-center justify-between gap-2.5 pb-3.5 border-b border-white/10">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center font-black text-xs text-white shrink-0 shadow-2xs">
-                    RT
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-lime-400 flex items-center justify-center font-black text-xs text-orbit-navy shrink-0 shadow-2xs">
+                    UO
                   </div>
                   <div className="min-w-0">
                     <h5 className="text-xs sm:text-sm font-bold text-white leading-tight truncate">
-                      RenewTech Skill Passport
+                      UrjaOrbit Skill Passport
                     </h5>
-                    <span className="text-[10px] text-emerald-400 font-mono block mt-0.5">
+                    <span className="text-[10px] text-lime-300 font-mono block mt-0.5">
                       REG-IN-2026-8842
                     </span>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950/90 px-2 py-0.5 rounded border border-emerald-800/80 shrink-0">
+                <span className="text-[10px] font-bold text-lime-300 bg-lime-400/10 px-2.5 py-0.5 rounded-full border border-lime-400/30 shrink-0">
                   {t('landing.passportIssuedBadge', 'Passport Issued')}
                 </span>
               </div>
 
               {/* Technician Details & Skill Score */}
-              <div className="py-3 sm:py-3.5 flex items-center justify-between gap-3">
+              <div className="py-4 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <h4 className="text-sm sm:text-base font-bold text-white leading-snug truncate">
+                  <h4 className="text-base font-bold text-white leading-snug truncate">
                     Rahul Kumar
                   </h4>
-                  <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-tight truncate">
+                  <p className="text-xs text-emerald-100/70 mt-0.5 leading-tight truncate">
                     Solar PV Wireman • Level 4
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-xl sm:text-2xl font-mono font-black text-emerald-400 leading-none block">
+                  <span className="text-2xl sm:text-3xl font-mono font-black text-lime-400 leading-none block tabular-nums">
                     92%
                   </span>
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mt-1">
+                  <span className="text-[9px] font-bold text-emerald-100/70 uppercase tracking-wider block mt-1">
                     {t('landing.skillScoreLabel', 'Skill Score')}
                   </span>
                 </div>
               </div>
 
-              {/* Simplified Verified Skills Panel */}
-              <div className="bg-slate-800/60 rounded-xl border border-slate-700/60 divide-y divide-slate-700/50 overflow-hidden">
+              {/* Verified Skills Panel with subtle progress bars */}
+              <div className="bg-white/[0.06] rounded-2xl border border-white/10 p-3.5 space-y-3">
                 {[
-                  { name: 'Solar Installation', score: '92%', verified: true },
-                  { name: 'PV DC Wiring', score: '88%', verified: true },
-                  { name: 'Electrical Safety (LOTO)', score: '95%', verified: true },
+                  { name: 'Solar Installation', score: '92%', pct: 92, verified: true },
+                  { name: 'PV DC Wiring', score: '88%', pct: 88, verified: true },
+                  { name: 'Electrical Safety (LOTO)', score: '95%', pct: 95, verified: true },
                 ].map((skill, sIdx) => (
-                  <div
-                    key={sIdx}
-                    className="px-3 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 text-[11px] sm:text-xs"
-                  >
-                    <span className="text-slate-200 font-medium truncate min-w-0 flex-1">
-                      {skill.name}
-                    </span>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-mono text-slate-200 font-bold">
-                        {skill.score}
+                  <div key={sIdx} className="space-y-1.5 text-[11px] sm:text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-white font-medium truncate min-w-0 flex-1">
+                        {skill.name}
                       </span>
-                      {skill.verified && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-950/70 px-1.5 py-0.5 rounded border border-emerald-800/60">
-                          <CheckCircle2 size={10} className="shrink-0 text-emerald-400" />
-                          <span>{t('common.verified', 'Verified')}</span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="font-mono text-lime-300 font-bold tabular-nums">
+                          {skill.score}
                         </span>
-                      )}
+                        {skill.verified && (
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded-full border border-emerald-400/30">
+                            <CheckCircle2 size={10} className="shrink-0 text-lime-400" />
+                            <span>{t('common.verified', 'Verified')}</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-lime-400"
+                        style={{ width: `${skill.pct}%` }}
+                      />
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Fixed Public Verification Footer */}
-              <div className="mt-3.5 sm:mt-4 pt-3 pb-0.5 border-t border-slate-800/80 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-1.5 text-slate-300 font-medium">
-                  <QrCode size={14} className="text-emerald-400 shrink-0" />
-                  <span>{t('landing.publicVerification', 'Public Verification')}</span>
-                </div>
-                <Link
-                  to="/verify/skill-passport"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300 underline underline-offset-2 transition-colors py-1"
-                >
-                  <span>{t('landing.verifyOnline', 'Verify Online')}</span>
-                  <ArrowRight size={12} className="shrink-0" />
-                </Link>
+              {/* Public Verification Status Footer */}
+              <div className="mt-3.5 sm:mt-4 pt-3 pb-0.5 border-t border-slate-800/80 flex items-center gap-1.5 text-xs text-slate-300 font-medium">
+                <QrCode size={14} className="text-emerald-400 shrink-0" />
+                <span>{t('landing.publicVerification', 'Public Verification')}</span>
               </div>
             </div>
           </div>

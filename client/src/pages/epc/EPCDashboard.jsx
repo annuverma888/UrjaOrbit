@@ -375,7 +375,7 @@ const EPCDashboard = () => {
   const companyStatus = profile?.verifiedStatus || 'Verified';
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
+    <div className="min-h-screen bg-orbit-offwhite flex">
       {/* Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -408,7 +408,7 @@ const EPCDashboard = () => {
           )}
 
           {/* SECTION 1: COMPANY WELCOME & CONTROL BAR */}
-          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="settings" className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/85 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">
@@ -454,31 +454,10 @@ const EPCDashboard = () => {
               </button>
               <Link
                 to="/epc/post-project"
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-2xs transition-colors flex items-center gap-2 cursor-pointer focus-ring"
+                className="px-4 py-2.5 btn-primary-gradient text-white rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer focus-ring"
               >
                 <PlusCircle size={16} />
                 <span>{t('epc.postProject')}</span>
-              </Link>
-              <Link
-                to="/epc/technicians"
-                className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer shadow-2xs focus-ring"
-              >
-                <Compass size={16} className="text-slate-500" />
-                <span>{t('epc.findTechnicians')}</span>
-              </Link>
-              <Link
-                to="/epc/applications"
-                className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer shadow-2xs focus-ring"
-              >
-                <FileText size={16} className="text-slate-500" />
-                <span>{t('epc.reviewApplications')} ({applications.length})</span>
-              </Link>
-              <Link
-                to="/epc/workforce"
-                className="px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer shadow-2xs focus-ring"
-              >
-                <Users size={16} className="text-slate-500" />
-                <span>{t('epc.manageWorkforce')} ({workforce.length})</span>
               </Link>
             </div>
           </div>
@@ -500,7 +479,7 @@ const EPCDashboard = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
               {/* Active Projects */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div className="kpi-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {t('epc.activeProjects')}
@@ -520,7 +499,7 @@ const EPCDashboard = () => {
               </div>
 
               {/* Open Applications */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div className="kpi-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {t('epc.openApplications')}
@@ -540,7 +519,7 @@ const EPCDashboard = () => {
               </div>
 
               {/* Shortlisted Candidates */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div className="kpi-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {t('epc.shortlistedTalent')}
@@ -560,7 +539,7 @@ const EPCDashboard = () => {
               </div>
 
               {/* Active Workforce */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div className="kpi-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {t('epc.activeWorkforce')}
@@ -580,7 +559,7 @@ const EPCDashboard = () => {
               </div>
 
               {/* Available Verified Technicians */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-2xs hover:border-slate-300 transition-colors flex flex-col justify-between">
+              <div className="kpi-card bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/85 shadow-2xs card-lift flex flex-col justify-between">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {t('epc.verifiedTalentPool')}
@@ -662,16 +641,13 @@ const EPCDashboard = () => {
                   Track ongoing renewable installations, staffing fulfilment, and applicant rosters
                 </p>
               </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <Link
-                  to="/epc/post-project"
-                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-2xs transition-colors flex items-center gap-1.5 shrink-0"
-                >
-                  <PlusCircle size={14} />
-                  <span>Post New Project</span>
-                </Link>
-              </div>
+              <Link
+                to="/epc/projects"
+                className="text-xs font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 shrink-0"
+              >
+                <span>View All ({projects.length})</span>
+                <ChevronRight size={13} />
+              </Link>
             </div>
 
             {/* Filters Bar */}
@@ -1007,15 +983,6 @@ const EPCDashboard = () => {
                   })}
                 </div>
               )}
-
-              <div className="pt-2 border-t border-slate-100">
-                <Link
-                  to="/epc/applications"
-                  className="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-semibold text-center block transition-colors border border-slate-200"
-                >
-                  Manage Complete Hiring Pipeline
-                </Link>
-              </div>
             </div>
 
             {/* Active Workforce Snapshot */}
@@ -1116,218 +1083,68 @@ const EPCDashboard = () => {
                   })}
                 </div>
               )}
-
-              <div className="pt-2 border-t border-slate-100">
-                <Link
-                  to="/epc/workforce"
-                  className="w-full py-2 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-semibold text-center block transition-colors border border-slate-200"
-                >
-                  Open Operational Workforce Roster
-                </Link>
-              </div>
             </div>
           </div>
 
-          {/* SECTION 6: TECHNOLOGY BREAKDOWN & QUICK ACTION HUB */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Renewable Portfolio Technology Breakdown */}
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
-              <div className="pb-3 border-b border-slate-100">
+          {/* SECTION 6: PORTFOLIO TECHNOLOGY BREAKDOWN */}
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 space-y-4">
+            <div className="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
                 <h2 className="text-base font-bold text-slate-900">Portfolio Technology Mix</h2>
                 <p className="text-xs text-slate-500">Distribution across clean energy sectors</p>
               </div>
+              <span className="font-mono font-bold text-xs text-emerald-700">
+                {totalWorkersHired} / {totalWorkersNeeded} Positions Filled
+              </span>
+            </div>
 
-              <div className="space-y-3.5">
-                {/* Solar */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 flex items-center gap-1.5">
-                      <Sun size={14} className="text-amber-500" />
-                      Solar PV Projects
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Solar */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-700 flex items-center gap-1.5">
+                    <Sun size={14} className="text-amber-500" />
+                    Solar PV Projects
+                  </span>
+                  <span className="font-mono font-bold text-slate-900">
+                    {solarProjects.length}{' '}
+                    <span className="text-[11px] font-normal text-slate-400">
+                      ({projects.length ? Math.round((solarProjects.length / projects.length) * 100) : 0}%)
                     </span>
-                    <span className="font-mono font-bold text-slate-900">
-                      {solarProjects.length}{' '}
-                      <span className="text-[11px] font-normal text-slate-400">
-                        ({projects.length ? Math.round((solarProjects.length / projects.length) * 100) : 0}%)
-                      </span>
-                    </span>
-                  </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div
-                      className="bg-amber-500 h-full rounded-full transition-all"
-                      style={{
-                        width: `${projects.length ? (solarProjects.length / projects.length) * 100 : 0}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                {/* Wind */}
-                <div className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 flex items-center gap-1.5">
-                      <Wind size={14} className="text-sky-500" />
-                      Wind Energy Projects
-                    </span>
-                    <span className="font-mono font-bold text-slate-900">
-                      {windProjects.length}{' '}
-                      <span className="text-[11px] font-normal text-slate-400">
-                        ({projects.length ? Math.round((windProjects.length / projects.length) * 100) : 0}%)
-                      </span>
-                    </span>
-                  </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                    <div
-                      className="bg-sky-500 h-full rounded-full transition-all"
-                      style={{
-                        width: `${projects.length ? (windProjects.length / projects.length) * 100 : 0}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                  <span>Total Mobilized Positions</span>
-                  <span className="font-mono font-bold text-emerald-700">
-                    {totalWorkersHired} / {totalWorkersNeeded} Filled
                   </span>
                 </div>
-              </div>
-            </div>
-
-            {/* Quick Actions Hub */}
-            <div className="bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 shadow-md space-y-4 lg:col-span-2 flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                  Operations Navigation
-                </span>
-                <h2 className="text-base font-bold text-white mt-0.5">Quick Actions Hub</h2>
-                <p className="text-xs text-slate-400 mt-1">
-                  Direct shortcuts to common workforce mobilization workflows
-                </p>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div
+                    className="bg-amber-500 h-full rounded-full transition-all"
+                    style={{
+                      width: `${projects.length ? (solarProjects.length / projects.length) * 100 : 0}%`,
+                    }}
+                  />
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs pt-2">
-                <Link
-                  to="/epc/post-project"
-                  className="p-3 bg-slate-800/80 hover:bg-slate-800 rounded-xl flex flex-col justify-between transition-colors border border-slate-700/60"
-                >
-                  <PlusCircle size={18} className="text-emerald-400 mb-2" />
-                  <div>
-                    <span className="font-bold text-white block">Post Project</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">New Site Listing</span>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/epc/technicians"
-                  className="p-3 bg-slate-800/80 hover:bg-slate-800 rounded-xl flex flex-col justify-between transition-colors border border-slate-700/60"
-                >
-                  <Compass size={18} className="text-teal-400 mb-2" />
-                  <div>
-                    <span className="font-bold text-white block">Find Talent</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">Search Directory</span>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/epc/applications"
-                  className="p-3 bg-slate-800/80 hover:bg-slate-800 rounded-xl flex flex-col justify-between transition-colors border border-slate-700/60"
-                >
-                  <FileText size={18} className="text-amber-400 mb-2" />
-                  <div>
-                    <span className="font-bold text-white block">Applications</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">Hiring Pipeline</span>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/epc/workforce"
-                  className="p-3 bg-slate-800/80 hover:bg-slate-800 rounded-xl flex flex-col justify-between transition-colors border border-slate-700/60"
-                >
-                  <Users size={18} className="text-sky-400 mb-2" />
-                  <div>
-                    <span className="font-bold text-white block">Workforce</span>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">Active Roster</span>
-                  </div>
-                </Link>
-              </div>
-
-              <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Enterprise Credentials Verification: Active</span>
-                <span className="font-mono text-emerald-400">ISO/SCGJ Compliant</span>
-              </div>
-            </div>
-          </div>
-
-          {/* SECTION 7: CORPORATE DETAILS & SETTINGS ANCHOR (id="settings") */}
-          <div
-            id="settings"
-            className="bg-white rounded-2xl border border-slate-200 shadow-2xs p-5 sm:p-6 space-y-4"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <Building size={18} className="text-slate-500" />
-                  <span>Corporate Organization Profile</span>
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Verified company credentials and project mobilization authorization
-                </p>
-              </div>
-              <div className="flex items-center gap-2 self-start sm:self-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsEditProfileOpen(true);
-                  }}
-                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Edit3 size={13} />
-                  <span>Edit Profile</span>
-                </button>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <Check size={13} className="stroke-[3]" />
-                  <span>Verified Entity</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                  Legal Entity Name
-                </span>
-                <span className="text-sm font-bold text-slate-900 block truncate">
-                  {companyName}
-                </span>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                  Corporate Registration / GSTIN
-                </span>
-                <span className="text-sm font-bold text-slate-900 font-mono block">
-                  {profile?.registrationNumber || 'GSTIN-REGISTERED'}
-                </span>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                  Primary Domain
-                </span>
-                <span className="text-sm font-bold text-slate-900 block">
-                  {companyDomain}
-                </span>
-              </div>
-
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-                <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                  Corporate Headquarters
-                </span>
-                <span className={`text-sm font-bold block ${companyLocation ? 'text-slate-900' : 'text-slate-400 italic font-normal'}`}>
-                  {companyLocation || 'Location not added'}
-                </span>
+              {/* Wind */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-700 flex items-center gap-1.5">
+                    <Wind size={14} className="text-sky-500" />
+                    Wind Energy Projects
+                  </span>
+                  <span className="font-mono font-bold text-slate-900">
+                    {windProjects.length}{' '}
+                    <span className="text-[11px] font-normal text-slate-400">
+                      ({projects.length ? Math.round((windProjects.length / projects.length) * 100) : 0}%)
+                    </span>
+                  </span>
+                </div>
+                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                  <div
+                    className="bg-sky-500 h-full rounded-full transition-all"
+                    style={{
+                      width: `${projects.length ? (windProjects.length / projects.length) * 100 : 0}%`,
+                    }}
+                  />
+                </div>
               </div>
             </div>
           </div>
