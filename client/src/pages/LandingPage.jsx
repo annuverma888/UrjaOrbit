@@ -44,8 +44,8 @@ const LandingPage = () => {
                 {/* LEFT COLUMN: Hero text and CTAs */}
                 <div className="lg:col-span-7 text-left space-y-6 animate-fade-in-up">
                   <div className="space-y-4 sm:space-y-5">
-                    {/* Main Headline — clean line-height so descenders never touch */}
-                    <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.35rem] font-extrabold text-orbit-navy tracking-[-0.025em] leading-[1.2] max-w-xl">
+                    {/* Main Headline — explicit responsive line-height so sm:text-4xl never overrides lg/xl leading */}
+                    <h1 className="font-display text-3xl leading-[1.2] sm:text-4xl sm:leading-[1.2] lg:text-[2.85rem] lg:leading-[1.18] xl:text-[3.35rem] xl:leading-[1.18] font-extrabold text-orbit-navy tracking-[-0.025em] max-w-2xl">
                       {(() => {
                         const heading = t('landing.heroHeading', 'Connecting Skills with Clean Energy');
                         if (heading.includes('Clean Energy')) {
@@ -53,7 +53,7 @@ const LandingPage = () => {
                           return (
                             <>
                               <span className="block">{before.trim()}</span>
-                              <span className="block text-energy-gradient pb-1">Clean Energy</span>
+                              <span className="block text-energy-gradient pb-2.5 -mb-2.5">Clean Energy</span>
                             </>
                           );
                         }
